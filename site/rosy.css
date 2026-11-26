@@ -1,13 +1,13 @@
 :root{
-  --candy:#dd87a8;
-  --candy-soft:#ebc4d3;
-  --milk:#f2e5e5;
-  --mint:#cbe7e2;
+  --candy:#65518c;
+  --candy-soft:#b9a4e8;
+  --milk:#fff9ff;
+  --mint:#a9d5f2;
   --card:#ffffff;
-  --ink:#4a1834;
-  --ink-soft:#7d5862;
-  --line:#e6cdd4;
-  --candy-deep:#9c4068;
+  --ink:#65518c;
+  --ink-soft:#7a6a96;
+  --line:#e4dbf6;
+  --candy-deep:#45376a;
   --round:22px;
   --font-head:'Fredoka',system-ui,sans-serif;
   --font-body:'Nunito',system-ui,sans-serif;
@@ -25,7 +25,7 @@ h3{font-size:21px}
 p{margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding:clamp(40px,6vw,80px) 0}
-.band.pinkish{background:color-mix(in srgb,var(--mint) 60%,var(--milk))}
+.band.pinkish{background:color-mix(in srgb,var(--mint) 38%,var(--milk))}
 .soft{color:var(--ink-soft)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:99}
 .skip:focus{left:8px}
@@ -42,10 +42,10 @@ p{margin:0}
 .menu{display:flex;gap:4px 18px;margin-left:auto;font-weight:800;align-items:center}
 .menu a{text-decoration:none;padding:10px 2px;white-space:nowrap}
 .menu a:hover,.menu a[aria-current=page]{color:var(--candy-deep)}
-.menu a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--candy)}
+.menu a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--candy-soft)}
 
 /* tombol pil */
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:99px;border:0;background:var(--candy);color:var(--ink);font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--candy-deep);transition:transform .15s,box-shadow .15s;text-align:center}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:99px;border:0;background:var(--candy);color:#fff;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--candy-deep);transition:transform .15s,box-shadow .15s;text-align:center}
 .pill:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--candy-deep)}
 .pill:active{transform:translateY(2px);box-shadow:0 2px 0 var(--candy-deep)}
 .pill.line{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 var(--line)}
@@ -62,7 +62,7 @@ p{margin:0}
 .sticker-cloud{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;justify-self:center}
 .sticker-cloud .big{position:absolute;inset:8% 13% 0 13%;border-radius:50% 50% var(--round) var(--round);background:var(--candy-soft);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
 .sticker-cloud .big img{width:96%;height:auto;margin-bottom:-4%}
-.sticker{position:absolute;width:24%;border-radius:50%;background:#fff;padding:6px;box-shadow:0 8px 20px #9c406833;animation:float 4s ease-in-out infinite}
+.sticker{position:absolute;width:24%;border-radius:50%;background:#fff;padding:6px;box-shadow:0 8px 20px #65518c33;animation:float 4s ease-in-out infinite}
 .sticker img{border-radius:50%;width:100%}
 .sticker.s1{left:0;top:9%;rotate:-8deg}
 .sticker.s2{right:0;top:3%;animation-delay:-1s;rotate:7deg}
@@ -103,7 +103,7 @@ p{margin:0}
 
 /* lightbox */
 dialog.zoom{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh;overflow:visible}
-dialog.zoom::backdrop{background:#2a0a20d9}
+dialog.zoom::backdrop{background:#2a2142e0}
 dialog.zoom img{max-height:84vh;width:auto;max-width:100%;border-radius:18px;background:#fff;margin:0 auto}
 dialog.zoom p{color:#fff;text-align:center;font-weight:800;margin-top:10px}
 .x{position:absolute;top:-14px;right:-6px;width:46px;height:46px;border-radius:50%;border:0;background:var(--card);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 12px #0004}
@@ -120,7 +120,7 @@ dialog.zoom p{color:#fff;text-align:center;font-weight:800;margin-top:10px}
 .chatbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:800;gap:8px;flex-wrap:wrap}
 .mode{display:flex;border:2px solid var(--line);border-radius:99px;overflow:hidden}
 .mode button{border:0;background:transparent;padding:6px 14px;cursor:pointer;font-weight:800;min-height:40px}
-.mode button[aria-pressed=true]{background:var(--candy);color:var(--ink)}
+.mode button[aria-pressed=true]{background:var(--candy);color:#fff}
 .chatlog{padding:16px;display:grid;gap:10px;font:14px/1.7 var(--font-body);transition:background .2s,color .2s}
 .chatlog.dark{background:#18181b;color:#efeff1}
 .chatlog.light{background:#fff;color:#0e0e10}
@@ -200,7 +200,7 @@ dialog.zoom p{color:#fff;text-align:center;font-weight:800;margin-top:10px}
 .order-form label small{font-weight:600;color:var(--ink-soft)}
 .order-form input,.order-form select,.order-form textarea{font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--milk);min-height:50px;width:100%}
 .order-form textarea{min-height:120px;resize:vertical}
-.order-form input:focus,.order-form select:focus,.order-form textarea:focus{border-color:var(--candy-deep);outline:none;box-shadow:0 0 0 4px #dd87a840}
+.order-form input:focus,.order-form select:focus,.order-form textarea:focus{border-color:var(--candy-deep);outline:none;box-shadow:0 0 0 4px #b9a4e866}
 .trap{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .total{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:18px;padding:12px 0 0;border-top:2px dashed var(--line)}
 .total b{color:var(--candy-deep);font-family:var(--font-head);font-size:28px}
@@ -242,7 +242,7 @@ dialog.zoom p{color:#fff;text-align:center;font-weight:800;margin-top:10px}
   .topbar .pill{display:none}
   .brand{font-size:22px}
   .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;justify-content:center}
-  .dock .pill{width:100%;box-shadow:0 4px 0 var(--candy-deep),0 10px 24px #4a183440}
+  .dock .pill{width:100%;box-shadow:0 4px 0 var(--candy-deep),0 10px 24px #45376a40}
   .tiers thead{display:none}
   .tiers tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:2px dotted var(--line)}
   .tiers td,.tiers th{border:0;padding:0}
