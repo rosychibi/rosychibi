@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Mengolah karya di bahan/ menjadi gambar web ringan di site/karya/.
+Pakai (dari folder proyek): python3 -I alat/olah-gambar.py
+- Memperkecil ke ukuran tampil, menyimpan sebagai WebP.
+- Data tersembunyi (EXIF, nama software, lokasi) tidak ikut tersimpan.
+- File resolusi penuh tetap di bahan/ dan tidak ikut tayang."""
+import os, numpy as np
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+B = os.path.join(ROOT, "bahan")
+OUT = os.path.join(ROOT, "site", "karya")
+EMO = os.path.join(OUT, "emote")
+os.makedirs(EMO, exist_ok=True)
+
+def clean(im):
+    """Salin piksel saja, tanpa metadata."""
+    im = im.convert("RGBA") if im.mode in ("RGBA", "LA", "P") else im.convert("RGB")
+    return Image.frombytes(im.mode, im.size, im.tobytes())
+
+def flatten(im, bg=(255, 255, 255)):
+    if im.mode == "RGBA":
+        base = Image.new("RGB", im.size, bg)
+        base.paste(im, mask=im.getchannel("A"))
+        return base
+    return im.convert("RGB")
+
+def fit(im, longest):
+    w, h = im.size
+    s = min(1, longest / max(w, h))
+    return im.resize((round(w * s), round(h * s)), Image.LANCZOS) if s < 1 else im
+
+def save(im, path, q=82):
+    im.save(path, "WEBP", quality=q, method=6)
+    return os.path.getsize(path) // 1024
+
+# --- karya galeri: (sumber, nama web, latar putih?) ---
+WORKS = [
+    ("emotes/Rosy rev.png", "rosy-chibi-emote-set-pink-vtuber", True),
+    ("emotes/Rosy Kobo.png", "kobo-fan-art-chibi-emote-set", True),
+    ("emotes/Rosy Graw Gura rev 2.png", "gura-fan-art-shark-emote-set", True),
+    ("emotes/Rosy Marine.png", "marine-fan-art-pirate-emote-set", True),
+    ("anime-art/redraw anime rosy finish.png", "anime-pfp-pink-hair-wink", True),
+    ("anime-art/Retouch Anime.jpg", "anime-illustration-orca-girl-selfie", False),
+    ("anime-art/mauvika fanart anime.jpg", "mavuika-fan-art-anime-illustration", False),
+    ("anime-art/Holycosmic.png", "anime-bust-up-winged-oc-holycosmic", True),
+    ("chibi/chibi art rosy.jpeg", "chibi-summer-swan-float", False),
+    ("chibi/chibi art ironmuse.png", "chibi-demon-girl-ironmuse", True),
+    ("chibi/Asset chibi Rosy 2.png", "chibi-water-gun-summer", True),
+    ("fiverr-thumbs/img4.jpg", "character-reference-sheet-wolf-girl", False),
+    ("dnd/dnd character tiefling.png", "dnd-tiefling-druid-full-body", True),
+    ("dnd/Dnd Fiverr Rosy 3.png", "dnd-tabaxi-paladin-full-body", True),
+    ("dnd/Dnd Fiverr Rosy 6.jpg", "dnd-tiefling-sorcerer-full-body", False),
+    ("dnd/Dnd Fiverr Rosy 5.png", "dnd-elf-warlock-full-body", True),
+    ("fiverr-thumbs/img5.jpg", "animated-emotes-red-hair-demon", False),
+]
+for src, name, white in WORKS:
+    im = clean(Image.open(os.path.join(B, src)))
+    im = flatten(im)
+    big = fit(im, 1600); small = fit(im, 760)
+    a = save(big, os.path.join(OUT, name + ".webp"), 80)
+    b = save(small, os.path.join(OUT, name + "-kecil.webp"), 80)
+    print(f"{name}: {big.size} {a}KB / {small.size} {b}KB")
+
+# --- emote satuan dari lembar 3x2 (latar transparan) ---
+def cells(path):
+    im = clean(Image.open(path))
+    arr = np.array(im)
+    W, H = im.size
+    xs = [0, W * 0.344, W * 0.666, W]; ys = [0, H * 0.48, H]
+    out = []
+    for r in range(2):
+        for c in range(3):
+            x0, x1, y0, y1 = int(xs[c]), int(xs[c + 1]), int(ys[r]), int(ys[r + 1])
+            m = arr[y0:y1, x0:x1, 3] > 10
+            yy, xx = np.where(m)
+            bx0, bx1, by0, by1 = xx.min() + x0, xx.max() + x0, yy.min() + y0, yy.max() + y0
+            side = max(bx1 - bx0, by1 - by0)
+            cx, cy = (bx0 + bx1) // 2, (by0 + by1) // 2
+            box = (cx - side // 2, cy - side // 2, cx - side // 2 + side, cy - side // 2 + side)
+            out.append(im.crop(box))
+    return out
+
+SHEETS = {"rosy": "emotes/Rosy rev.png", "kobo": "emotes/Rosy Kobo.png",
+          "gura": "emotes/Rosy Graw Gura rev 2.png", "marine": "emotes/Rosy Marine.png"}
+for key, src in SHEETS.items():
+    for i, e in enumerate(cells(os.path.join(B, src))):
+        for size in (112, 224):
+            save(e.resize((size, size), Image.LANCZOS), os.path.join(EMO, f"{key}-{i+1}-{size}.webp"), 90)
+        if key == "rosy":
+            save(e.resize((320, 320), Image.LANCZOS), os.path.join(EMO, f"{key}-{i+1}-320.webp"), 88)
+
+# --- chibi besar untuk hero (transparan) ---
+hero = clean(Image.open(os.path.join(B, "chibi/Asset chibi Rosy 2.png")))
+hero = hero.crop(hero.getchannel("A").getbbox())
+hero = fit(hero, 900)
+print("hero", hero.size, save(hero, os.path.join(OUT, "rosy-chibi-hero.webp"), 82), "KB")

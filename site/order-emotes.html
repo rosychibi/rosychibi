@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Custom Emotes from a Chibi Artist · Rosy Chibi</title>
+<meta name="description" content="Order custom emotes, anime art, chibi, reference sheets or DnD art from Rosy. Send your idea, get a confirmation, then pay with PayPal. Or order on Fiverr.">
+<link rel="canonical" href="https://rosychibi.pages.dev/order-emotes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rosy Chibi">
+<meta property="og:title" content="Order Custom Emotes from a Chibi Artist · Rosy Chibi">
+<meta property="og:description" content="Pick a package, share your character, and pay with PayPal after Rosy confirms.">
+<meta property="og:url" content="https://rosychibi.pages.dev/order-emotes">
+<meta property="og:image" content="https://rosychibi.pages.dev/karya/rosy-chibi-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rosy Chibi: a pink-haired chibi surrounded by round emote stickers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4f93">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Nunito:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="rosy.css">
+<script src="stiker.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor"/><circle cx="11.5" cy="16" r="2" fill="#fff"/><circle cx="20.5" cy="16" r="2" fill="#fff"/><path d="M13 21q3 2.5 6 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M8 8l3 5M24 8l-3 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Rosy Chibi</a>
+    <span class="slot"><i></i>Commissions open</span>
+    <nav class="menu" aria-label="Main">
+      <a href="/emote-and-anime-gallery">Gallery</a>
+      <a href="/commission-prices">Prices</a>
+      <a href="/commission-terms">Terms</a>
+      <a href="/emote-commission-faq">FAQ</a>
+      <a href="/meet-rosy">Meet Rosy</a>
+    </nav>
+    <a class="pill small" href="/order-emotes">Start an order</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-top">
+    <div class="wrap">
+      <h1>Order custom emotes &amp; art</h1>
+      <p class="lead">Tell me what you'd like. I reply to confirm the details, and you pay only after that. <span class="alt">Prefer Fiverr? <a href="https://www.fiverr.com/rocket_bucket" rel="noopener">Order there</a></span></p>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap order">
+      <div>
+        <form class="order-form" id="order-form" method="post" data-endpoint="" novalidate>
+          <label>Package
+            <select id="paket" name="package_code" required>
+              <optgroup label="Emotes for Twitch &amp; Discord" data-fiverr="https://www.fiverr.com/rocket_bucket/create-custom-cute-emotes-for-twitch-discord-vtuber-kick-sub-badges">
+                <option value="emotes-basic" data-price="5">Emotes Basic: 1 static emote ($5)</option>
+                <option value="emotes-standard" data-price="35" selected>Emotes Standard: 5 static + 1 animated ($35)</option>
+                <option value="emotes-premium" data-price="80">Emotes Premium: 10 static + 2 animated + free panel ($80)</option>
+              </optgroup>
+              <optgroup label="Animated emotes" data-fiverr="https://www.fiverr.com/rocket_bucket/draw-twitch-emotes-animated-emotes-chibi-emotes-vtuber-for-stream">
+                <option value="animated-basic" data-price="20">Animated Basic: 1 animated emote ($20)</option>
+                <option value="animated-standard" data-price="100">Animated Standard: 5 animated emotes ($100)</option>
+                <option value="animated-premium" data-price="200">Animated Premium: 10 animated emotes + 1 free ($200)</option>
+              </optgroup>
+              <optgroup label="Anime illustration &amp; PFP" data-fiverr="https://www.fiverr.com/rocket_bucket/draw-pfp-anime-original-character-design-concept-art-anime-character-p">
+                <option value="anime-basic" data-price="15">Anime: bust up ($15)</option>
+                <option value="anime-standard" data-price="30">Anime: half body ($30)</option>
+                <option value="anime-premium" data-price="55">Anime: full body + simple background ($55)</option>
+              </optgroup>
+              <optgroup label="Chibi character" data-fiverr="https://www.fiverr.com/rocket_bucket/draw-chibi-character-chibi-art-chibi-anime-art-for-you">
+                <option value="chibi-basic" data-price="10">Chibi: half body ($10)</option>
+                <option value="chibi-standard" data-price="25">Chibi: full body + PSD ($25)</option>
+                <option value="chibi-premium" data-price="70">Chibi: couple full body + 1 free full body ($70)</option>
+              </optgroup>
+              <optgroup label="Character reference sheet" data-fiverr="https://www.fiverr.com/rocket_bucket/draw-custom-character-sheet-or-reference-sheet-for-character-design">
+                <option value="sheet-basic" data-price="40">Ref sheet: 1 full body, front ($40)</option>
+                <option value="sheet-standard" data-price="90">Ref sheet: 2 views + 2 headshots ($90)</option>
+                <option value="sheet-premium" data-price="120">Ref sheet: 3 views + 3 headshots ($120)</option>
+              </optgroup>
+              <optgroup label="DnD character art" data-fiverr="https://www.fiverr.com/rocket_bucket/draw-dnd-character-fantasy-art-illustration-for-concept-art">
+                <option value="dnd-basic" data-price="15">DnD: headshot + token ($15)</option>
+                <option value="dnd-standard" data-price="40">DnD: half body + token ($40)</option>
+                <option value="dnd-premium" data-price="70">DnD: full body + background + token ($70)</option>
+              </optgroup>
+            </select>
+          </label>
+          <label>Your name or channel
+            <input name="name" required autocomplete="nickname" maxlength="100">
+          </label>
+          <label>Email or Discord username <small>So I can reply to you</small>
+            <input name="contact" required maxlength="150" autocomplete="email">
+          </label>
+          <label>Character reference link <small>Google Drive, Imgur, or a post with your character</small>
+            <input name="reference" type="url" inputmode="url" maxlength="500" placeholder="https://">
+          </label>
+          <label>Tell me your idea <small>Expressions, poses, colors, deadline</small>
+            <textarea name="idea" required maxlength="3000" rows="5"></textarea>
+          </label>
+          <div class="trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <div class="total"><span>Starting total</span><b id="total">$35</b></div>
+          <p class="privacy">I only use your name, contact and idea to reply to this order, and only I read them. Never put card or bank details in this form.</p>
+          <button class="pill" type="submit">Send order request</button>
+          <p class="oops" id="oops" tabindex="-1" hidden>Sorry, your request could not be sent right now. Please try again in a minute, or <a href="https://www.fiverr.com/rocket_bucket" rel="noopener">order on Fiverr</a> instead.</p>
+          <p class="alt"><a id="fiverr-this" href="https://www.fiverr.com/rocket_bucket/create-custom-cute-emotes-for-twitch-discord-vtuber-kick-sub-badges" rel="noopener">Prefer to order this package on Fiverr</a></p>
+        </form>
+
+        <div class="sent" id="sent" tabindex="-1" hidden>
+          <h2>Request received!</h2>
+          <p>Thank you! I will reply by email or Discord to confirm your order. Please wait for my confirmation before you pay.</p>
+          <p class="soft">Starting total: <b id="pay-amount">$35</b></p>
+          <a class="pill" id="pay-link" href="https://paypal.me/RiskaFaradilaSari" rel="noopener">Pay with PayPal after Rosy confirms your order</a>
+          <a class="alt" href="/">Back to the home page</a>
+        </div>
+      </div>
+
+      <aside class="side" aria-labelledby="next-title">
+        <h2 id="next-title">What happens next</h2>
+        <ol class="steps">
+          <li><h3>I read your request</h3><p>I check your references and idea, and ask if anything is missing.</p></li>
+          <li><h3>I confirm the order</h3><p>You get the final price and delivery time by email or Discord.</p></li>
+          <li><h3>You pay with PayPal</h3><p>Only after my confirmation. Then I start with the sketch.</p></li>
+        </ol>
+        <p class="soft">Prefer Fiverr? <a href="https://www.fiverr.com/rocket_bucket" rel="noopener">Order there</a>, with Fiverr's payment system.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/">Rosy Chibi</a>
+      <p class="soft">Cute chibi emotes and anime art for VTubers, streamers and gamers, ready for Twitch, Discord, YouTube and Kick.</p>
+      <p class="tiny">&copy; 2026 Rosy Chibi &middot; Psyche Vector. All artwork is drawn by Rosy. Fan art characters belong to their original owners. Please do not reuse or resell the artwork on this site.</p>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="/emote-and-anime-gallery">Gallery</a></li>
+        <li><a href="/commission-prices">Prices</a></li>
+        <li><a href="/commission-terms">Terms</a></li>
+        <li><a href="/emote-commission-faq">FAQ</a></li>
+        <li><a href="/meet-rosy">Meet Rosy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Order</h2>
+      <ul>
+        <li><a href="/order-emotes">Order on this site</a></li>
+        <li><a href="https://www.fiverr.com/rocket_bucket" rel="noopener">Order on Fiverr</a></li>
+      </ul>
+      <p class="tiny">Web orders are paid with PayPal, only after Rosy confirms your order.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
