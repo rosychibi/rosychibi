@@ -99,7 +99,7 @@ Catatan aturan platform: link web ini tidak dipasang di profil, gig, atau chat F
 - Email domain: belum ditentukan.
 - Video: belum ada video. Emote animasi dipasang sebagai GIF/WebP kecil.
 - Domain: belum ada. Sementara memakai alamat gratis `rosychibi.pages.dev` (HTTPS otomatis). Domain sendiri (.com atau .my.id) bisa menyusul di Tahap 8.
-- Form dan fitur data: layanan form dipilih di Tahap 4.
+- Form dan fitur data: Formspree paket gratis (dipilih pemilik 26 Nov 2026). Menunggu kode form dari Rosy untuk dipasang di `data-endpoint`.
 - Crawler AI: sementara memakai usulan (izinkan pencarian AI, tolak pelatihan model) di `site/robots.txt`, menunggu konfirmasi pemilik. Googlebot tidak diblokir.
 
 ## 9. Rencana tahap
@@ -123,7 +123,8 @@ Catatan aturan platform: link web ini tidak dipasang di profil, gig, atau chat F
 - 2026-11-26 Harga web sama dengan Fiverr sampai artist menentukan lain.
 - 2026-11-26 Hosting Cloudflare Pages gratis dengan alamat rosychibi.pages.dev, karena pemilik minta hosting dan domain gratis yang tetap layak dipakai. Syarat Cloudflare dicek dari referensi skill (17 Nov 2026): berkas statis gratis, HTTPS otomatis, tidak ada larangan komersial di halaman batas Pages. Domain gratis lain (misalnya .tk) tidak dipakai karena sering ditarik dan dianggap spam.
 - 2026-11-26 Pengaturan keamanan (`_headers`: HSTS, CSP, larangan iframe, Permissions-Policy) dibuat sekarang karena pemilik minta keamanan dan langsung tayang.
-- 2026-11-26 Repo GitHub dibuat private. Folder `bahan/` tidak masuk git karena berisi file resolusi penuh yang aslinya sudah di Drive.
+- 2026-11-26 Form order memakai Formspree (gratis, 50 order/bulan, masuk ke email, ada antispam). CSP sudah mengizinkan formspree.io.
+- 2026-11-26 Repo GitHub dibuat private (pemilik membuat repo kosong `rosy-chibi`, Claude yang push). Folder `bahan/` tidak masuk git karena berisi file resolusi penuh yang aslinya sudah di Drive.
 - 2026-11-26 Contoh character sheet dan animated emote memakai gambar gig Fiverr (680px) dari desain kasar, karena karya aslinya belum ada di Drive.
 - 2026-11-26 Emote fan art (Gura, Kobo, Marine) dan Mavuika ditandai "fan art" di galeri. Satu emote dengan gestur jari tengah tidak dipakai di web.
 - 2026-11-26 Selama layanan form belum dipilih, form menampilkan pesan "belum terkirim, coba lagi atau order di Fiverr", bukan pesan terima kasih palsu, supaya order tidak hilang setelah web tayang.

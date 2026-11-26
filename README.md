@@ -7,7 +7,7 @@ Web portofolio dan jalur order untuk Rosy Chibi (emote Twitch/Discord, ilustrasi
 - Domain sendiri: belum ada
 - Email domain: belum ada
 - Repo GitHub: belum dibuat (menunggu GitHub disambungkan)
-- Layanan form order: belum dipilih (lihat "Form order" di bawah)
+- Layanan form order: Formspree gratis, belum tersambung (lihat "Form order" di bawah)
 
 Sesi Claude Code berikutnya dibuka langsung di folder ini (`rosy-chibi`).
 
