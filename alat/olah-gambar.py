@@ -122,3 +122,14 @@ for src, name, h in CUTS:
     im = im.crop(im.getchannel("A").getbbox())
     im = fit(im, h)
     print(name, im.size, save(im, os.path.join(OUT, name + ".webp"), 82), "KB")
+
+# --- gambar karakter dengan latar layout untuk banner hero ---
+BANNERS = [("layout/Layout emotes 3.png", "banner-emotes-rosy", (1280, 215, 2226, 1366)),
+           ("anime-art/Retouch Anime.jpg", "banner-anime-orca", None),
+           ("layout/Layout dnd 2.png", "banner-dnd-party", None)]
+for src, name, box in BANNERS:
+    im = flatten(clean(Image.open(os.path.join(B, src))))
+    if box:
+        im = im.crop(box)
+    im = fit(im, 1400)
+    print(name, im.size, save(im, os.path.join(OUT, name + ".webp"), 80), "KB")
