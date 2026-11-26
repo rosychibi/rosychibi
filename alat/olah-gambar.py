@@ -95,3 +95,30 @@ hero = clean(Image.open(os.path.join(B, "chibi/Asset chibi Rosy 2.png")))
 hero = hero.crop(hero.getchannel("A").getbbox())
 hero = fit(hero, 900)
 print("hero", hero.size, save(hero, os.path.join(OUT, "rosy-chibi-hero.webp"), 82), "KB")
+
+# --- karakter transparan untuk slide hero ---
+CUTS = [("chibi/chibi art ironmuse.png", "slide-chibi-demon", 900),
+        ("anime-art/redraw anime rosy finish.png", "slide-anime-pfp", 900),
+        ("dnd/dnd character tiefling.png", "slide-dnd-tiefling", 1000)]
+def cut_white(im):
+    """Hapus latar putih yang menyambung ke tepi gambar (garis luar gelap jadi batas)."""
+    from PIL import ImageDraw
+    rgb = im.convert("RGB")
+    W, H = rgb.size
+    seeds = [(x, y) for x in range(0, W, 40) for y in (0, H - 1)] + \
+            [(x, y) for y in range(0, H, 40) for x in (0, W - 1)]
+    for seed in seeds:
+        if rgb.getpixel(seed) != (255, 0, 255) and sum(rgb.getpixel(seed)) > 720:
+            ImageDraw.floodfill(rgb, seed, (255, 0, 255), thresh=40)
+    a = np.array(im.convert("RGBA"))
+    m = np.all(np.array(rgb) == (255, 0, 255), axis=2)
+    a[m, 3] = 0
+    return Image.fromarray(a)
+
+for src, name, h in CUTS:
+    im = clean(Image.open(os.path.join(B, src)))
+    if im.mode == "RGBA" and im.getchannel("A").getextrema()[0] == 255:
+        im = cut_white(im)
+    im = im.crop(im.getchannel("A").getbbox())
+    im = fit(im, h)
+    print(name, im.size, save(im, os.path.join(OUT, name + ".webp"), 82), "KB")

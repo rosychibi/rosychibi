@@ -39,8 +39,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor"/><circle cx="11.5" cy="16" r="2" fill="#fff"/><circle cx="20.5" cy="16" r="2" fill="#fff"/><path d="M13 21q3 2.5 6 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M8 8l3 5M24 8l-3 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Rosy Chibi</a>
-    <span class="slot"><i></i>Commissions open</span>
+    <div class="brand-row">
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor"/><circle cx="11.5" cy="16" r="2" fill="#fff"/><circle cx="20.5" cy="16" r="2" fill="#fff"/><path d="M13 21q3 2.5 6 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M8 8l3 5M24 8l-3 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Rosy Chibi</a>
+      <span class="slot"><i></i><span class="sr">Commissions </span>Open</span>
+    </div>
     <nav class="menu" aria-label="Main">
       <a href="/emote-and-anime-gallery" aria-current="page">Gallery</a>
       <a href="/commission-prices">Prices</a>
@@ -48,7 +50,10 @@
       <a href="/emote-commission-faq">FAQ</a>
       <a href="/meet-rosy">Meet Rosy</a>
     </nav>
-    <a class="pill small" href="/order-emotes">Start an order</a>
+    <div class="actions">
+      <a class="pill ghost small" href="https://www.fiverr.com/rocket_bucket" rel="noopener">Fiverr</a>
+      <a class="pill small" href="/order-emotes">Start an order</a>
+    </div>
   </div>
 </header>
 
@@ -73,42 +78,54 @@
         </div>
       </div>
       <ul class="works" id="gallery">
-        <li class="work" data-k="emotes"><figure>
+        <li class="work wide" data-k="emotes"><figure>
           <button type="button" aria-label="View larger: pink VTuber emote set"><img src="karya/rosy-chibi-emote-set-pink-vtuber-kecil.webp" data-full="karya/rosy-chibi-emote-set-pink-vtuber.webp" width="760" height="537" alt="Six chibi emotes of a pink-haired VTuber: excited, blurry hype, round glasses, rainbow, tongue out and knife grin" fetchpriority="high"></button>
-          <figcaption><span class="tag">Emotes</span><b>Pink VTuber emote set</b><span>Six emotes, one of them animated. Big eyes and bold outlines so each face still reads at 28px.</span></figcaption></figure></li>
-        <li class="work" data-k="emotes"><figure>
+          <span class="tag">Emotes</span>
+          <figcaption><b>Pink VTuber emote set</b><span>Six emotes, one of them animated. Big eyes and bold outlines so each face still reads at 28px.</span></figcaption></figure></li>
+        <li class="work wide" data-k="emotes"><figure>
           <button type="button" aria-label="View larger: shark hoodie emote set"><img src="karya/gura-fan-art-shark-emote-set-kecil.webp" data-full="karya/gura-fan-art-shark-emote-set.webp" width="760" height="537" alt="Six chibi emotes of a white-haired girl in a blue shark hoodie, fan art" fetchpriority="high"></button>
-          <figcaption><span class="tag">Emotes &middot; fan art</span><b>Shark hoodie emotes</b><span>Smug, teary, saluting and flower emotes.</span></figcaption></figure></li>
-        <li class="work" data-k="emotes"><figure>
+          <span class="tag">Emotes &middot; fan art</span>
+          <figcaption><b>Shark hoodie emotes</b><span>Smug, teary, saluting and flower emotes.</span></figcaption></figure></li>
+        <li class="work wide" data-k="emotes"><figure>
           <button type="button" aria-label="View larger: blue-haired emote set"><img src="karya/kobo-fan-art-chibi-emote-set-kecil.webp" data-full="karya/kobo-fan-art-chibi-emote-set.webp" width="760" height="537" alt="Six chibi emotes of a blue-haired girl in a white jacket: crying, punch, confused, smug, hype and sipping a drink, fan art" fetchpriority="high"></button>
-          <figcaption><span class="tag">Emotes &middot; fan art</span><b>Rainy blue emote set</b><span>Reaction emotes for chat: cry, punch, sip.</span></figcaption></figure></li>
+          <span class="tag">Emotes &middot; fan art</span>
+          <figcaption><b>Rainy blue emote set</b><span>Reaction emotes for chat: cry, punch, sip.</span></figcaption></figure></li>
         <li class="work" data-k="anime"><figure>
           <button type="button" aria-label="View larger: winking anime PFP"><img src="karya/anime-pfp-pink-hair-wink-kecil.webp" data-full="karya/anime-pfp-pink-hair-wink.webp" width="760" height="760" alt="Anime bust up of a pink-haired girl winking and making a peace sign" loading="lazy"></button>
-          <figcaption><span class="tag">Anime</span><b>Wink PFP</b><span>Bust up profile picture with soft pink to blue hair.</span></figcaption></figure></li>
-        <li class="work cover" data-k="anime"><figure>
+          <span class="tag">Anime</span>
+          <figcaption><b>Wink PFP</b><span>Bust up profile picture with soft pink to blue hair.</span></figcaption></figure></li>
+        <li class="work wide" data-k="anime"><figure>
           <button type="button" aria-label="View larger: orca girl selfie illustration"><img src="karya/anime-illustration-orca-girl-selfie-kecil.webp" data-full="karya/anime-illustration-orca-girl-selfie.webp" width="760" height="427" alt="Anime illustration of a girl with dark and white hair taking a selfie, with hearts and an orca on a blue background" loading="lazy"></button>
-          <figcaption><span class="tag">Anime</span><b>Orca girl selfie</b><span>Half body with a simple patterned background.</span></figcaption></figure></li>
-        <li class="work cover" data-k="anime"><figure>
+          <span class="tag">Anime</span>
+          <figcaption><b>Orca girl selfie</b><span>Half body with a simple patterned background.</span></figcaption></figure></li>
+        <li class="work wide" data-k="anime"><figure>
           <button type="button" aria-label="View larger: Mavuika fan art"><img src="karya/mavuika-fan-art-anime-illustration-kecil.webp" data-full="karya/mavuika-fan-art-anime-illustration.webp" width="760" height="459" alt="Anime fan art of Mavuika with fiery orange hair holding an ace of hearts card, chains in the background" loading="lazy"></button>
-          <figcaption><span class="tag">Anime &middot; fan art</span><b>Mavuika fan art</b><span>Ace of hearts, chains and a red glow.</span></figcaption></figure></li>
+          <span class="tag">Anime &middot; fan art</span>
+          <figcaption><b>Mavuika fan art</b><span>Ace of hearts, chains and a red glow.</span></figcaption></figure></li>
         <li class="work" data-k="chibi"><figure>
           <button type="button" aria-label="View larger: summer chibi on a swan float"><img src="karya/chibi-summer-swan-float-kecil.webp" data-full="karya/chibi-summer-swan-float.webp" width="760" height="760" alt="Chibi girl in a sun hat relaxing on a swan pool float" loading="lazy"></button>
-          <figcaption><span class="tag">Chibi</span><b>Summer swan float</b><span>Full body chibi with a little water splash.</span></figcaption></figure></li>
+          <span class="tag">Chibi</span>
+          <figcaption><b>Summer swan float</b><span>Full body chibi with a little water splash.</span></figcaption></figure></li>
         <li class="work" data-k="chibi"><figure>
           <button type="button" aria-label="View larger: little demon chibi"><img src="karya/chibi-demon-girl-ironmuse-kecil.webp" data-full="karya/chibi-demon-girl-ironmuse.webp" width="760" height="760" alt="Full body chibi of a pink-haired demon girl with horns, a heart tail and a punk outfit, pointing forward" loading="lazy"></button>
-          <figcaption><span class="tag">Chibi</span><b>Little demon</b><span>Full body chibi, great as a PNGtuber or sticker.</span></figcaption></figure></li>
-        <li class="work" data-k="sheet"><figure>
+          <span class="tag">Chibi</span>
+          <figcaption><b>Little demon</b><span>Full body chibi, great as a PNGtuber or sticker.</span></figcaption></figure></li>
+        <li class="work wide" data-k="sheet"><figure>
           <button type="button" aria-label="View larger: wolf girl reference sheet"><img src="karya/character-reference-sheet-wolf-girl-kecil.webp" data-full="karya/character-reference-sheet-wolf-girl.webp" width="680" height="418" alt="Character reference sheet of a white-haired wolf girl in front, back and side views with outfit details and colour swatches" loading="lazy"></button>
-          <figcaption><span class="tag">Character sheet</span><b>Wolf girl reference sheet</b><span>Front, back and side views with props and colours.</span></figcaption></figure></li>
+          <span class="tag">Character sheet</span>
+          <figcaption><b>Wolf girl reference sheet</b><span>Front, back and side views with props and colours.</span></figcaption></figure></li>
         <li class="work" data-k="dnd"><figure>
           <button type="button" aria-label="View larger: tiefling druid"><img src="karya/dnd-tiefling-druid-full-body-kecil.webp" data-full="karya/dnd-tiefling-druid-full-body.webp" width="570" height="760" alt="Full body DnD tiefling druid with purple skin, curled horns and a green and cream dress" loading="lazy"></button>
-          <figcaption><span class="tag">DnD</span><b>Tiefling druid</b><span>Full body for a tabletop campaign.</span></figcaption></figure></li>
+          <span class="tag">DnD</span>
+          <figcaption><b>Tiefling druid</b><span>Full body for a tabletop campaign.</span></figcaption></figure></li>
         <li class="work" data-k="dnd"><figure>
           <button type="button" aria-label="View larger: tiger-folk paladin"><img src="karya/dnd-tabaxi-paladin-full-body-kecil.webp" data-full="karya/dnd-tabaxi-paladin-full-body.webp" width="535" height="760" alt="Full body DnD tiger-folk paladin in silver armour with a purple lion shield and a sword" loading="lazy"></button>
-          <figcaption><span class="tag">DnD</span><b>Tiger-folk paladin</b><span>Armour, shield crest and a battle scar.</span></figcaption></figure></li>
+          <span class="tag">DnD</span>
+          <figcaption><b>Tiger-folk paladin</b><span>Armour, shield crest and a battle scar.</span></figcaption></figure></li>
         <li class="work" data-k="dnd"><figure>
           <button type="button" aria-label="View larger: tiefling sorcerer"><img src="karya/dnd-tiefling-sorcerer-full-body-kecil.webp" data-full="karya/dnd-tiefling-sorcerer-full-body.webp" width="538" height="760" alt="Full body DnD tiefling sorcerer with red skin, horns, a long red coat and glowing magic" loading="lazy"></button>
-          <figcaption><span class="tag">DnD</span><b>Tiefling sorcerer</b><span>Fire in one hand, arcane magic in the other.</span></figcaption></figure></li>
+          <span class="tag">DnD</span>
+          <figcaption><b>Tiefling sorcerer</b><span>Fire in one hand, arcane magic in the other.</span></figcaption></figure></li>
       </ul>
       <p class="more"><a class="pill" href="/order-emotes">Start an order</a></p>
     </div>

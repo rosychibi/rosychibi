@@ -2,6 +2,40 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  /* slider banner: hanya bergeser saat pengunjung menekan panah, titik, atau menggeser jari */
+  const banner = $('#banner');
+  if (banner) {
+    const slides = $$('.slide', banner), dots = $$('.dots button', banner);
+    let at = 0;
+    const go = i => {
+      at = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => { s.hidden = n !== at; });
+      dots.forEach((d, n) => d.setAttribute('aria-current', n === at));
+      $$('img[loading=lazy]', slides[at]).forEach(img => { img.loading = 'eager'; });
+    };
+    dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
+    $$('.stage-arrow').forEach(b => b.addEventListener('click', () => go(at + (b.classList.contains('next') ? 1 : -1))));
+    banner.closest('.stage').addEventListener('keydown', e => {
+      if (e.target.closest('input,textarea,select')) return;
+      if (e.key === 'ArrowRight') go(at + 1);
+      if (e.key === 'ArrowLeft') go(at - 1);
+    });
+    let x0 = null;
+    banner.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    banner.addEventListener('pointerup', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) go(at + (dx < 0 ? 1 : -1));
+    });
+    go(0);
+  }
+
+  /* tombol order di bawah layar HP baru muncul setelah banner terlewati */
+  const dock = $('.dock'), stage = $('.stage');
+  if (dock && stage && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { dock.hidden = e.isIntersecting; }).observe(stage);
+  }
+
   /* filter galeri */
   $$('[data-filter-for]').forEach(group => {
     const list = document.getElementById(group.dataset.filterFor);

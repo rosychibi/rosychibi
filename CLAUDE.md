@@ -7,7 +7,8 @@ Pemilik web ini Rosy, artist (brand Rosy Chibi, akun Fiverr rocket_bucket / Psyc
 - Bahasa publik web: Inggris. Teks web ditulis sebagai Rosy (orang pertama, "I").
 - Warna per peran (dipilih pemilik 26 Nov 2026): latar utama #FFE5EE, navbar #FFF4F7, hero #E6D8F1 (juga bagian selang-seling), tombol utama #B394B5 dengan teks #3E2733, tombol kedua #F3C2D8, kartu #FFFFFF, footer #D9C7ED, teks judul dan isi #5C3E4E, elemen hiasan #C7B4CD (lengkungan hero, bulatan langkah, garis menu aktif). Turunan: teks aksen/harga/link #7d4a68, teks pudar #7a5a6c, garis kartu #efd3e0, bayangan tombol #8f7091 dan #d9a2bd. Teks tombol utama tidak memakai #5C3E4E (kontras 3,5) atau putih (2,7).
 - Huruf: judul Fredoka 700, isi Nunito 400/600/800 (Google Fonts).
-- Arah desain: A "Candy Sticker" dari `desain-kasar.html`. Jangan disederhanakan jadi template umum.
+- Arah desain: A "Candy Sticker" dari `desain-kasar.html`, dengan tata letak UI mengikuti referensi pemilik (26 Nov 2026): banner slider bulat, menu tengah bergaris bawah, deretan blok kartu putih berbayang lembut tanpa garis tepi, kartu karya bergaya poster. Jangan disederhanakan jadi template umum. Slider tidak boleh dibuat bergeser otomatis (pemilik minta "mudah dipakai").
+- Slide hero: tiap slide adalah `.slide` di `index.html`. Hanya slide pertama yang memakai `<h1>`, sisanya `<h2>`. Gambar karakter transparan dibuat di `alat/olah-gambar.py` (bagian CUTS).
 
 ## Teknologi dan susunan folder
 - HTML dan CSS biasa di `site/`, tanpa alat build. Hosting Cloudflare Pages, folder tayang `site`.
