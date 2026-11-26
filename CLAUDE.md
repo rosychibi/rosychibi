@@ -5,7 +5,7 @@ Pemilik web ini Rosy, artist (brand Rosy Chibi, akun Fiverr rocket_bucket / Psyc
 ## Konteks brand
 - Positioning: Cute chibi emotes and anime art for VTubers, streamers and gamers, ready to use on Twitch, Discord, YouTube and Kick.
 - Bahasa publik web: Inggris. Teks web ditulis sebagai Rosy (orang pertama, "I").
-- Warna (dipilih pemilik 26 Nov 2026): ungu tua #65518C (teks, tombol utama dengan teks putih, logo), lavender #B9A4E8 (lengkungan hero, garis aktif, ikon), biru langit #A9D5F2 (sorotan, bagian selang-seling, bulatan langkah), latar #FFF9FF. Turunan: ungu lebih tua #45376a (harga, bayangan tombol, fokus), teks pudar #7a6a96, garis #e4dbf6, kartu #ffffff. Jangan taruh teks putih di atas #B9A4E8 (kontras 2,2).
+- Warna per peran (dipilih pemilik 26 Nov 2026): latar utama #FFE5EE, navbar #FFF4F7, hero #E6D8F1 (juga bagian selang-seling), tombol utama #B394B5 dengan teks #3E2733, tombol kedua #F3C2D8, kartu #FFFFFF, footer #D9C7ED, teks judul dan isi #5C3E4E, elemen hiasan #C7B4CD (lengkungan hero, bulatan langkah, garis menu aktif). Turunan: teks aksen/harga/link #7d4a68, teks pudar #7a5a6c, garis kartu #efd3e0, bayangan tombol #8f7091 dan #d9a2bd. Teks tombol utama tidak memakai #5C3E4E (kontras 3,5) atau putih (2,7).
 - Huruf: judul Fredoka 700, isi Nunito 400/600/800 (Google Fonts).
 - Arah desain: A "Candy Sticker" dari `desain-kasar.html`. Jangan disederhanakan jadi template umum.
 
