@@ -75,7 +75,7 @@ Aturan order:
 Catatan aturan platform: link web ini tidak dipasang di profil, gig, atau chat Fiverr. Web ini untuk pembeli dari luar Fiverr.
 
 ## 6. Gaya visual
-- Warna: pink utama #ff4f93, pink lembut #ffc2da, latar #fff1f6, kartu #ffffff, teks #4a1834, teks pudar #8a5571, garis #ffd1e3, aksen kuning mentega #ffd84a (dari warna teks di thumbnail Rosy).
+- Warna: pink dusty #dd87a8, blush #f2e5e5, mint #cbe7e2 (dipilih pemilik 26 Nov 2026, menggantikan palet awal #ff4f93 / #fff1f6 / #ffd84a). Turunan untuk keterbacaan: pink tua #9c4068, pink lembut #ebc4d3, garis #e6cdd4, kartu #ffffff, teks #4a1834, teks pudar #7d5862.
 - Huruf: judul Fredoka (700), isi Nunito (400, 600, 800), dari Google Fonts.
 - Kesan: lucu, manis, ceria.
 - Contoh web artist yang disukai: Artistree (artistree.io): kartu karya, filter kategori, status komisi.
@@ -121,6 +121,7 @@ Catatan aturan platform: link web ini tidak dipasang di profil, gig, atau chat F
 - 2026-11-26 Arah desain A "Candy Sticker" karena artist bilang suka dan arah ini paling dekat dengan brand "pinky girl yang cute". Boleh diganti ke B atau C sebelum Tahap 2.
 - 2026-11-26 Pembayaran lewat PayPal.me setelah Rosy mengonfirmasi pesanan, supaya pembeli tidak membayar sebelum detailnya jelas. Fiverr tetap jadi jalur kedua.
 - 2026-11-26 Harga web sama dengan Fiverr sampai artist menentukan lain.
+- 2026-11-26 Palet diganti ke #dd87a8, #f2e5e5, #cbe7e2 atas permintaan pemilik. Teks tombol pink memakai ungu tua #4a1834 karena teks putih di atas #dd87a8 sulit dibaca (kontras 2,6). Arah desain tetap A "Candy Sticker".
 - 2026-11-26 Hosting Cloudflare Pages gratis dengan alamat rosychibi.pages.dev, karena pemilik minta hosting dan domain gratis yang tetap layak dipakai. Syarat Cloudflare dicek dari referensi skill (17 Nov 2026): berkas statis gratis, HTTPS otomatis, tidak ada larangan komersial di halaman batas Pages. Domain gratis lain (misalnya .tk) tidak dipakai karena sering ditarik dan dianggap spam.
 - 2026-11-26 Pengaturan keamanan (`_headers`: HSTS, CSP, larangan iframe, Permissions-Policy) dibuat sekarang karena pemilik minta keamanan dan langsung tayang.
 - 2026-11-26 Form order memakai Formspree (gratis, 50 order/bulan, masuk ke email, ada antispam). CSP sudah mengizinkan formspree.io.
@@ -132,3 +133,4 @@ Catatan aturan platform: link web ini tidak dipasang di profil, gig, atau chat F
 ## 11. Catatan perubahan
 - 2026-11-26 Blueprint dibuat dari desain kasar beranda (3 arah) di chat. Belum ada kode.
 - 2026-11-26 Tahap 1 sampai 3 dikerjakan sekaligus: 7 halaman + 404 di `site/`, karya asli dari Drive diolah ke WebP (tanpa metadata), 24 emote satuan dipotong dari lembar emote, favicon dan gambar pratinjau link 1200x630, sitemap dengan gambar, robots.txt, `_headers`, `_redirects`, skrip `alat/`. cek-seo.py LOLOS. Git lokal dibuat.
+- 2026-11-26 Warna web, gambar pratinjau link, dan favicon diganti ke palet baru (#dd87a8, #f2e5e5, #cbe7e2). Pratinjau pribadi diterbitkan sebagai Artifact untuk dicek pemilik.
