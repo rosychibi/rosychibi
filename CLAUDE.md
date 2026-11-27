@@ -17,6 +17,7 @@ Pemilik web ini Rosy, artist (brand Rosy Chibi, akun Fiverr rocket_bucket / Psyc
 - Link antarhalaman tanpa `.html`. Aset memakai alamat relatif (`rosy.css`, `karya/...`), kecuali `404.html` yang memakai alamat absolut.
 - Alamat sementara di canonical, og:url, sitemap, dan robots: `https://rosychibi.pages.dev`. Kalau nama proyek di Cloudflare berbeda, atau domain sendiri sudah aktif, ganti di semua halaman, `sitemap.xml`, dan `robots.txt`.
 - CSP di `site/_headers` melarang skrip inline dan style inline. Semua skrip di `stiker.js`, semua gaya di `rosy.css`. Kalau menambah layanan luar (form, analitik), tambahkan domainnya di CSP.
+- Kursor: `site/karya/kursor-pita.png` (32x32, titik klik di pojok kiri atas), digambar ulang dengan `python3 -I alat/kursor.py`. Efek kilau ada di `stiker.js` dan harus tetap mati untuk HP dan pengaturan kurangi gerak.
 - Setiap selesai mengubah halaman: jalankan `python3 -I <folder skill>/references/cek-seo.py site` sampai LOLOS.
 
 ## Aturan kerja

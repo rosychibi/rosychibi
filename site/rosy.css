@@ -335,6 +335,16 @@ dialog.zoom p{color:#fff;text-align:center;font-weight:800;margin-top:10px}
   .tiers .pill{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
+  html{scroll-behavior:auto}
   .pill,.work img,.tall img,.service,.req a,.menu a::after{transition:none}
 }
+
+/* kursor pita dan kilau */
+html{cursor:url("karya/kursor-pita.png") 0 0,auto}
+a,button,summary,label,select,.work button,[role=button]{cursor:url("karya/kursor-pita.png") 0 0,pointer}
+input,textarea{cursor:text}
+.kilau{position:fixed;z-index:60;left:0;top:0;width:var(--s,12px);height:var(--s,12px);pointer-events:none;background:var(--c,#f3a0c6);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:kilau .8s ease-out forwards}
+@keyframes kilau{0%{opacity:1;transform:translate(-50%,-50%) scale(.3) rotate(0)}40%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(45deg)}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,14px))) scale(.4) rotate(90deg)}}
+.kelip{position:absolute;width:var(--s,14px);height:var(--s,14px);pointer-events:none;background:linear-gradient(135deg,#fff,#ffd6ea);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:kelip var(--t,2.6s) ease-in-out infinite;animation-delay:var(--d,0s);opacity:0}
+@keyframes kelip{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(30deg)}}
+@media(prefers-reduced-motion:reduce){.kilau,.kelip{display:none}}

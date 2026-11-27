@@ -36,6 +36,59 @@
     new IntersectionObserver(([e]) => { dock.hidden = e.isIntersecting; }).observe(stage);
   }
 
+  /* kilau: jejak bintang mengikuti kursor, ledakan kecil saat klik, bintang berkelip di banner.
+     Mati otomatis di HP (tanpa mouse) dan untuk pengunjung yang memilih kurangi gerak. */
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const warna = ['#f08cbd', '#e5a3d0', '#b394b5', '#ffc6df', '#c99be0'];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  let aktif = 0;
+  const kilau = (x, y, size, dx, dy) => {
+    if (aktif > 40) return;
+    const k = document.createElement('span');
+    k.className = 'kilau';
+    k.setAttribute('aria-hidden', 'true');
+    k.style.left = x + 'px';
+    k.style.top = y + 'px';
+    k.style.setProperty('--s', size + 'px');
+    k.style.setProperty('--c', pick(warna));
+    k.style.setProperty('--dx', dx + 'px');
+    k.style.setProperty('--dy', dy + 'px');
+    document.body.appendChild(k);
+    aktif++;
+    k.addEventListener('animationend', () => { k.remove(); aktif--; });
+  };
+  if (!calm && mouse) {
+    let last = 0;
+    document.addEventListener('pointermove', e => {
+      const now = performance.now();
+      if (now - last < 45) return;
+      last = now;
+      kilau(e.clientX + (Math.random() * 16 - 4), e.clientY + (Math.random() * 16 + 4), 9 + Math.random() * 9, Math.random() * 16 - 8, 10 + Math.random() * 14);
+    }, { passive: true });
+    document.addEventListener('pointerdown', e => {
+      for (let i = 0; i < 8; i++) {
+        const a = (Math.PI * 2 * i) / 8;
+        kilau(e.clientX, e.clientY, 8 + Math.random() * 8, Math.cos(a) * 34, Math.sin(a) * 34);
+      }
+    }, { passive: true });
+  }
+  if (!calm) {
+    $$('.banner-bg').forEach(bg => {
+      for (let i = 0; i < 9; i++) {
+        const t = document.createElement('span');
+        t.className = 'kelip';
+        t.setAttribute('aria-hidden', 'true');
+        t.style.left = (4 + Math.random() * 44) + '%';
+        t.style.top = (6 + Math.random() * 84) + '%';
+        t.style.setProperty('--s', (12 + Math.random() * 14) + 'px');
+        t.style.setProperty('--d', (Math.random() * 3).toFixed(2) + 's');
+        t.style.setProperty('--t', (2 + Math.random() * 2).toFixed(2) + 's');
+        bg.appendChild(t);
+      }
+    });
+  }
+
   /* filter galeri */
   $$('[data-filter-for]').forEach(group => {
     const list = document.getElementById(group.dataset.filterFor);
