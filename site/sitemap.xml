@@ -2,48 +2,53 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rosychibi.pages.dev/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/rosy-chibi-emote-set-pink-vtuber.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/gura-fan-art-shark-emote-set.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/anime-pfp-pink-hair-wink.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/chibi-summer-swan-float.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/character-reference-sheet-wolf-girl.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/dnd-tiefling-sorcerer-full-body.webp</image:loc></image:image>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/emotes-rosy-pink.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/anime-pink-wink-pfp.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/chibi-little-demon.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/sheet-goblin-adventurer.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/dnd-tiefling-sorcerer.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/emotes-shark-hoodie.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://rosychibi.pages.dev/emote-and-anime-gallery</loc>
-    <lastmod>2026-11-26</lastmod>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/rosy-chibi-emote-set-pink-vtuber.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/gura-fan-art-shark-emote-set.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/kobo-fan-art-chibi-emote-set.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/anime-pfp-pink-hair-wink.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/anime-illustration-orca-girl-selfie.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/mavuika-fan-art-anime-illustration.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/chibi-summer-swan-float.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/chibi-demon-girl-ironmuse.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/character-reference-sheet-wolf-girl.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/dnd-tiefling-druid-full-body.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/dnd-tabaxi-paladin-full-body.webp</image:loc></image:image>
-    <image:image><image:loc>https://rosychibi.pages.dev/karya/dnd-tiefling-sorcerer-full-body.webp</image:loc></image:image>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/emotes-rosy-pink.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/anime-pink-wink-pfp.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/chibi-little-demon.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/sheet-goblin-adventurer.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/dnd-tiefling-sorcerer.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/emotes-shark-hoodie.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/chibi-summer-water-gun.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/anime-wink-selfie.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/dnd-tiger-paladin.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/sheet-wolf-girl.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/emotes-blue-hair.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/dnd-tiefling-druid.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/anime-ace-of-hearts.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/chibi-hutao-fan-art.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/dnd-elf-warlock.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/emotes-pirate.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosychibi.pages.dev/karya/display/chibi-nezuko-fan-art.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://rosychibi.pages.dev/commission-prices</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://rosychibi.pages.dev/commission-terms</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://rosychibi.pages.dev/emote-commission-faq</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://rosychibi.pages.dev/meet-rosy</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://rosychibi.pages.dev/order-emotes</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
 </urlset>

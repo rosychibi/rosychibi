@@ -133,3 +133,31 @@ for src, name, box in BANNERS:
         im = im.crop(box)
     im = fit(im, 1400)
     print(name, im.size, save(im, os.path.join(OUT, name + ".webp"), 80), "KB")
+
+# --- display toko dan portofolio dari folder Drive "display" (gambar persegi berlayout) ---
+DISPLAY = [
+    ("custom emotes 2.png", "emotes-rosy-pink"),
+    ("custom emotes.png", "emotes-shark-hoodie"),
+    ("custom emotes 1.png", "emotes-blue-hair"),
+    ("custom emotes 3.png", "emotes-pirate"),
+    ("character sheet 1.png", "sheet-goblin-adventurer"),
+    ("character sheet 2.png", "sheet-wolf-girl"),
+    ("chibi character 1.png", "chibi-little-demon"),
+    ("chibi character 2.png", "chibi-nezuko-fan-art"),
+    ("chibi character 3.png", "chibi-hutao-fan-art"),
+    ("chibi character 4.png", "chibi-summer-water-gun"),
+    ("anime art.png", "anime-wink-selfie"),
+    ("anime art 2.png", "anime-ace-of-hearts"),
+    ("anime art 3.png", "anime-pink-wink-pfp"),
+    ("dnd art.png", "dnd-tiefling-druid"),
+    ("dnd art 1.png", "dnd-tiger-paladin"),
+    ("dnd art 2.png", "dnd-tiefling-sorcerer"),
+    ("dnd art 3.png", "dnd-elf-warlock"),
+]
+DOUT = os.path.join(OUT, "display")
+os.makedirs(DOUT, exist_ok=True)
+for src, name in DISPLAY:
+    im = flatten(clean(Image.open(os.path.join(B, "display", src))))
+    a = save(fit(im, 1400), os.path.join(DOUT, name + ".webp"), 82)
+    b = save(fit(im, 640), os.path.join(DOUT, name + "-kecil.webp"), 80)
+    print(f"{name}: {a}KB / {b}KB")
