@@ -123,8 +123,7 @@ p{margin:0}
 .ticks li::before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid var(--hp);background:radial-gradient(circle,var(--hp) 3px,#fff 4px)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .art{position:relative;display:flex;justify-content:center}
-.art .disc{position:absolute;inset:6% 6% 0;border-radius:50% 50% 32px 32px;background:radial-gradient(circle at 50% 40%,var(--card) 0,var(--pk) 70%);border:4px solid #fff;box-shadow:0 6px 0 var(--sh)}
-.art img{position:relative;max-height:520px;width:auto;filter:drop-shadow(0 10px 18px rgba(90,62,85,.25))}
+.art img{position:relative;width:min(100%,500px);aspect-ratio:1;object-fit:cover;border-radius:50% 50% 32px 32px;border:6px solid #fff;box-shadow:0 0 0 4px var(--pk),0 10px 0 var(--sh);background:#fff}
 .bubble{position:absolute;z-index:2;top:4%;right:4%;background:var(--card);border:3px solid var(--hp);border-radius:40px;padding:8px 18px;font:clamp(18px,2.4vw,26px)/1 var(--font-head);color:var(--hp);transform:rotate(-8deg);text-align:center;box-shadow:0 4px 0 var(--pk)}
 
 /* blok halaman */
@@ -178,7 +177,7 @@ p{margin:0}
 /* harga */
 .prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
 .price{padding:12px 12px 18px;text-align:center;scroll-margin-top:120px}
-.price>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;margin-bottom:10px;background:var(--bl)}
+.price>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-bottom:10px;background:var(--bl)}
 .price h3{font-size:20px}
 .amt{font-weight:700;margin:4px 0 8px}
 .amt b{font:26px var(--font-head);color:var(--hp)}
@@ -346,7 +345,7 @@ input,textarea{cursor:text}
 @media(max-width:640px){
   .logo img{height:48px}
   .hero .wrap,.chatblk{grid-template-columns:minmax(0,1fr)}
-  .art{order:-1}.art img{max-height:330px}
+  .art{order:-1}.art img{width:min(100%,320px)}
   .hpf,.prices,.steps,.two{grid-template-columns:minmax(0,1fr)}
   .foot .wrap{grid-template-columns:minmax(0,1fr)}
   .menu>ul{gap:2px}.menu a,.ddbtn{padding:6px 9px;font-size:15px}

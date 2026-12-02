@@ -162,36 +162,28 @@ for src, name in DISPLAY:
     b = save(fit(im, 640), os.path.join(DOUT, name + "-kecil.webp"), 80)
     print(f"{name}: {a}KB / {b}KB")
 
-# --- slider portfolio (bingkai 16:9; gambar disimpan utuh, ditampilkan pas di bingkai) ---
-PORTFOLIO = [
-    ("layout/Layout emotes 3.png", "emotes-rosy-free-animated"),
-    ("layout/Layout emotes 1.png", "emotes-blue-hair-free-animated"),
-    ("layout/Layout emotes 2.png", "emotes-pirate-free-animated"),
-    ("layout/Package Emotes.png", "emotes-package-examples"),
-    ("anime-art/Retouch Anime.jpg", "anime-wink-selfie-wide"),
-    ("anime-art/mauvika fanart anime.jpg", "anime-mavuika-fan-art-wide"),
-    ("display/anime art 3.png", "anime-pink-wink-pfp"),
-    ("anime-art/Holycosmic.png", "anime-winged-oc-bust"),
-    ("display/chibi character 1.png", "chibi-little-demon"),
-    ("display/chibi character 4.png", "chibi-summer-water-gun"),
-    ("display/chibi character 3.png", "chibi-hutao-fan-art"),
-    ("display/chibi character 2.png", "chibi-nezuko-fan-art"),
-    ("display/character sheet 1.png", "sheet-goblin-adventurer"),
-    ("display/character sheet 2.png", "sheet-wolf-girl"),
-    ("fiverr-thumbs/img4.jpg", "sheet-wolf-girl-turnaround"),
-]
+# --- slider portfolio dan kartu (folder Drive "portfolio final", 1920x1080 berlayout) ---
+PF_SRC = os.path.join(B, "portfolio-final")
 POUT = os.path.join(OUT, "portfolio")
 os.makedirs(POUT, exist_ok=True)
+PORTFOLIO = [
+    ("emotes-1", "emotes-rosy-pink-vtuber"), ("emotes-2", "emotes-purple-sorceress"),
+    ("emotes-3", "emotes-horned-panda-girl"), ("emotes-4", "emotes-brown-hair-streamer"),
+    ("anime-1", "anime-mavuika-fan-art"), ("anime-2", "anime-wink-peace-sign"),
+    ("anime-3", "anime-boba-glasses-pfp"), ("anime-4", "anime-golden-anubis-girl"),
+    ("chibi-1", "chibi-summer-water-gun"), ("chibi-2", "chibi-hutao-fan-art"),
+    ("chibi-3", "chibi-nezuko-fan-art"), ("chibi-4", "chibi-swan-float"),
+    ("sheet-1", "sheet-pink-cat-headphones"), ("sheet-2", "sheet-goblin-adventurer"),
+    ("sheet-3", "sheet-wolf-girl"), ("sheet-4", "sheet-gothic-red-dress"),
+]
 for src, name in PORTFOLIO:
-    im = flatten(clean(Image.open(os.path.join(B, src))))
-    big = fit(im, 1600)
-    w, h = big.size
-    # versi kecil 16:9 untuk kartu beranda (dipotong ke tengah)
-    t = big.copy()
-    tw, th = t.size
-    if tw / th > 16 / 9:
-        nw = int(th * 16 / 9); t = t.crop(((tw - nw) // 2, 0, (tw - nw) // 2 + nw, th))
-    else:
-        nh = int(tw * 9 / 16); top = int((th - nh) * 0.45); t = t.crop((0, top, tw, top + nh))
-    t = t.resize((720, 405), Image.LANCZOS)
-    print(name, big.size, save(big, os.path.join(POUT, name + ".webp"), 82), "KB", save(t, os.path.join(POUT, name + "-kartu.webp"), 80), "KB")
+    im = flatten(clean(Image.open(os.path.join(PF_SRC, src + ".png"))))
+    a = save(fit(im, 1600), os.path.join(POUT, name + ".webp"), 82)
+    b = save(fit(im, 720), os.path.join(POUT, name + "-kartu.webp"), 80)
+    print(name, a, "KB /", b, "KB")
+
+# --- gambar hero: chibi Rosy tersenyum (persegi) ---
+hero = flatten(clean(Image.open(os.path.join(PF_SRC, "hero.png"))))
+print("hero", save(fit(hero, 1100), os.path.join(OUT, "rosy-chibi-smile.webp"), 84), "KB")
+for size in (320, 112):
+    save(fit(hero, size), os.path.join(OUT, f"rosy-chibi-smile-{size}.webp"), 86)

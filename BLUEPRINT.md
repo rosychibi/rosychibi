@@ -106,9 +106,9 @@ PERLU KEPUTUSAN PEMILIK sebelum tayang: jawaban FAQ "Can I use the art for my st
 ## 7. Bahan
 | Bahan | Status | Lokasi file |
 |---|---|---|
-| Karya Tampil (16 slot 16:9 + 4 kartu beranda + kartu harga + 8 emote contoh chat, termasuk GIF) | Sebagian: 15 dari 16 slot terisi (Character Sheet baru 3 karya), 8 emote contoh chat dari lembar emote. GIF emote animasi belum (22 MB, tidak bisa diunduh lewat sambungan Drive) | Drive pemilik; disalin ke `bahan/` |
+| Karya Tampil (16 slot 16:9 + 4 kartu beranda + kartu harga + 8 emote contoh chat, termasuk GIF) | Ada: 16 slot dan gambar hero dari folder Drive "portfolio final" (2 Des 2026). 8 emote contoh chat masih dari lembar emote lama. GIF emote animasi belum | Drive pemilik; disalin ke `bahan/portfolio-final/` |
 | Logo | Ada, diambil dari desain kasar (600×246). File asli resolusi tinggi belum diberikan | `bahan/logo-rosy-chibi.webp` |
-| Foto profil atau avatar | Belum. Sementara memakai emote chibi Rosy | belum ada |
+| Foto profil atau avatar | Sementara memakai gambar hero chibi Rosy tersenyum | `bahan/portfolio-final/hero.png` |
 | Font Matcha Style | Ada, diambil dari desain kasar (.woff) | `bahan/matcha-style.woff`, `site/huruf/` |
 | Teks TOS | Ada | `bahan/tos.md` |
 | Teks harga dan paket | Ada | Bagian 4 |
@@ -138,7 +138,7 @@ PERLU KEPUTUSAN PEMILIK sebelum tayang: jawaban FAQ "Can I use the art for my st
 |---|---|---|
 | 1 | Menyiapkan proyek dan semua halaman | Selesai 2026-12-02 (dibangun ulang dari blueprint ini) |
 | 2 | Kerangka dan tampilan halaman lain | Selesai 2026-12-02, menunggu dicek pemilik |
-| 3 | Isi halaman | Sebagian: 15 dari 16 slot portfolio, GIF dan avatar belum, Profile masih draf |
+| 3 | Isi halaman | Sebagian: 16 slot portfolio dan hero terisi; GIF belum, Profile masih draf |
 | 4 | Fitur | Sebagian: slider, menu turunan, mode gelap, Chat Me, pita, contoh emote di chat, efek. Form belum tersambung (menunggu kode Formspree) |
 | 5 | Rapi di HP | Dicek otomatis di 390, 768, 1440 px: tidak ada geser ke samping. Menunggu dicek di HP pemilik |
 | 6 | SEO dasar dan kecepatan | cek-seo.py LOLOS. Lighthouse belum dijalankan |
@@ -165,6 +165,7 @@ PERLU KEPUTUSAN PEMILIK sebelum tayang: jawaban FAQ "Can I use the art for my st
 - 2026-12-02 Link Discord belum benar (butuh User ID atau link server), jadi tombol Discord menampilkan dan menyalin username rosy_rubi, bukan link yang rusak. Twitch, X, dan YouTube tidak dipasang (belum ada link); footer memakai Instagram dan Fiverr dulu.
 - 2026-12-02 Kursor dan efek kilau memakai versi desain kasar baru (kursor pink berbintang). Kursor pita lama dan galeri lama dipindah ke `bahan/arsip-web/`.
 - 2026-12-02 Alamat lama dialihkan ke alamat baru lewat `site/_redirects` (misalnya /commission-prices ke /emote-commissions).
+- 2026-12-02 Semua aset portfolio diganti dengan folder Drive "portfolio final" dari pemilik: 16 gambar 16:9 berlayout untuk slider (4 per niche), kartu pertama tiap niche untuk 4 kartu beranda, dan gambar "Pink-haired chibi girl with a big happy smile" untuk hero (dibingkai lengkung seperti desain kasar). Kartu harga memakai gambar dari folder yang sama (16:9). Avatar Profile dan Chat Me memakai wajah chibi hero. Gambar portfolio lama dipindah ke `bahan/arsip-web/portfolio-lama/`.
 - 2026-12-02 Di HP, Chat Me jadi tombol bulat kecil tanpa tulisan dan pita pengumuman lebih pendek, supaya tidak menutupi isi halaman.
 
 ## 11. Catatan perubahan
@@ -194,3 +195,4 @@ Tampilan: tools bar kiri berwarna plum (di HP jadi satu baris di atas yang bisa 
 | TOS | Edit 8 bagian TOS toko, Save dan Reset |
 
 Halaman pesanan untuk klien (sisi pembeli, belum didesain): tempat klien membaca update, membalas chat, menyetujui draf, dan mengunduh hasil. Didesain saat Fase 2 dimulai.
+- 2026-12-02 Aset diganti ke folder Drive "portfolio final" (16 slot portfolio + hero). cek-seo.py LOLOS, dicek di 390/768/1440 px tanpa error.
