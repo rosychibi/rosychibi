@@ -9,15 +9,16 @@ Web portofolio dan jalur order untuk Rosy Chibi (emote Twitch/Discord, ilustrasi
 - Repo GitHub: belum dibuat (menunggu GitHub disambungkan)
 - Layanan form order: Formspree gratis, belum tersambung (lihat "Form order" di bawah)
 
-Sesi Claude Code berikutnya dibuka langsung di folder ini (`rosy-chibi`).
+Sesi Claude Code berikutnya dibuka langsung di folder ini (`rosy-chibi`). Web punya dua fase: Fase 1 web pembeli (sekarang) dan Fase 2 dashboard penjual (nanti, lihat BLUEPRINT bagian 12).
 
 ## Isi folder
 | Folder / file | Isi | Ikut tayang? |
 |---|---|---|
-| `site/` | Semua file web: halaman `.html`, `rosy.css` (tampilan), `stiker.js` (filter galeri, perbesar gambar, pratinjau emote, form), `karya/` (gambar web), `_headers` (aturan keamanan), `_redirects`, `robots.txt`, `sitemap.xml` | Ya, hanya folder ini |
-| `bahan/` | Karya resolusi penuh dari Drive "bahan-web" | Tidak, dan tidak masuk git (file aslinya tetap di Drive) |
-| `alat/` | Skrip bantu: `olah-gambar.py` (perkecil karya ke WebP tanpa data tersembunyi), `samakan-menu.py` (salin menu dan footer ke semua halaman), `bagian-bersama.html` (sumber menu dan footer), `kartu-og.html` (sumber gambar pratinjau link) | Tidak |
-| `desain-kasar.html` | Desain kasar yang disetujui di chat (arah A "Candy Sticker") | Tidak |
+| `site/` | Semua file web: 7 halaman `.html` + `404.html`, `rosy.css` (tampilan), `mode.js` dan `rosy.js` (mode gelap, slider, menu, Chat Me, contoh emote, form, efek), `huruf/` (Matcha Style), `karya/` (gambar web), `_headers` (aturan keamanan), `_redirects` (alamat lama ke baru), `robots.txt`, `sitemap.xml` | Ya, hanya folder ini |
+| `bahan/` | Karya resolusi penuh dari Drive, `tos.md`, logo, font, arsip web versi lama (`arsip-web/`) dan blueprint lama | Tidak, dan tidak masuk git (file aslinya tetap di Drive) |
+| `alat/` | Skrip bantu: `olah-gambar.py` (perkecil karya ke WebP tanpa data tersembunyi), `samakan-menu.py` (salin pita, header, Chat Me, dan footer ke semua halaman), `bagian-bersama.html` (sumbernya), `kartu-og.html` (sumber gambar pratinjau link) | Tidak |
+| `desain-kasar.html` | Desain kasar web pembeli yang disetujui (2 Des 2026) | Tidak |
+| `dashboard-penjual.html` | Desain kasar dashboard penjual untuk Fase 2, belum dibangun | Tidak |
 | `BLUEPRINT.md`, `CLAUDE.md`, `README.md` | Tiga file pegangan | Tidak |
 
 ## Cara melihat pratinjau di laptop
@@ -34,17 +35,19 @@ Setelah Cloudflare Pages tersambung ke repo GitHub, setiap perubahan yang di-pus
 - Build output directory: `site`
 
 ## Cara merawat lewat Claude Code (contoh prompt)
-- Status komisi: "ganti status jadi Commissions closed". Claude mengubah teks di `alat/bagian-bersama.html` (dan tanda di beranda), menambah class `closed` pada `.slot`, lalu menjalankan `alat/samakan-menu.py`.
-- Ganti atau tambah karya: taruh file asli di `bahan/`, lalu "ganti karya Shark hoodie emotes dengan file X". Claude menjalankan `alat/olah-gambar.py`, menulis teks alternatif (alt) dan keterangan baru, dan menambah gambarnya ke `sitemap.xml`.
-- Ganti harga: ubah dulu di `BLUEPRINT.md` bagian 4, lalu "samakan harga di web dengan blueprint". Harga ada di `commission-prices.html`, `order-emotes.html` (pilihan paket dan `data-price`), dan kartu di `index.html`.
-- Halaman baru wajib punya judul, deskripsi, dan entri di `sitemap.xml`. Setelah mengubah apa pun, jalankan `cek-seo.py` sampai LOLOS.
+- Status komisi: "ganti status jadi Closed". Claude mengubah label Open di header dan "Commissions open" di beranda.
+- Promo Christmas selesai: "hapus pita promo Christmas".
+- Ganti karya di slider: taruh file asli di `bahan/`, lalu "ganti slot Chibi 2 dengan file X". Claude mengolah gambarnya, menulis teks alternatif baru, dan memperbarui sitemap.
+- Ganti harga: ubah dulu di `BLUEPRINT.md` bagian 4, lalu "samakan harga di web dengan blueprint". Harga ada di `emote-commissions.html` dan pilihan paket di `order-emotes.html`.
+- Ganti TOS: ubah `bahan/tos.md`, lalu "samakan TOS di web dengan tos.md".
+- Setelah mengubah apa pun, Claude menjalankan `cek-seo.py` sampai LOLOS.
 
 ## Form order
-Form di `/order-emotes` sudah jadi, tapi belum tersambung ke layanan penerima. Selama `data-endpoint` di form masih kosong, pembeli yang menekan "Send order request" melihat pesan untuk mencoba lagi atau order di Fiverr, jadi tidak ada order yang hilang diam-diam.
+Form di `/order-emotes` sudah jadi (nama, kontak, paket, deskripsi karakter, ekspresi, link referensi, deadline, centang TOS), tapi belum tersambung ke layanan penerima. Selama `data-endpoint` di form masih kosong, pembeli yang menekan "Send order request" melihat pesan untuk mencoba lagi atau order di Fiverr, jadi tidak ada order yang hilang diam-diam.
 Untuk menyambungkan: buat formulir di layanan form yang dipilih, lalu minta Claude memasang alamatnya di `data-endpoint` dan di `connect-src` serta `form-action` pada `site/_headers`.
 
 ## Keamanan
-- `site/_headers` memasang HTTPS paksa (HSTS), larangan web dibingkai situs lain, Content-Security-Policy (hanya skrip dari web ini sendiri dan huruf dari Google Fonts), dan pembatasan izin browser.
+- `site/_headers` memasang HTTPS paksa (HSTS), larangan web dibingkai situs lain, Content-Security-Policy (hanya skrip dari web ini sendiri, huruf dari Google Fonts dan web sendiri), dan pembatasan izin browser.
 - Tidak ada password, token, atau kunci API di repo ini. Kunci rahasia (kalau nanti ada) hanya disimpan di pengaturan Cloudflare.
 - Repo GitHub dibuat private. Nyalakan verifikasi dua langkah di GitHub dan Cloudflare.
 - Gambar web dibuat ulang dari piksel saja, jadi data tersembunyi (EXIF, software, lokasi) tidak ikut.

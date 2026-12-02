@@ -161,3 +161,37 @@ for src, name in DISPLAY:
     a = save(fit(im, 1400), os.path.join(DOUT, name + ".webp"), 82)
     b = save(fit(im, 640), os.path.join(DOUT, name + "-kecil.webp"), 80)
     print(f"{name}: {a}KB / {b}KB")
+
+# --- slider portfolio (bingkai 16:9; gambar disimpan utuh, ditampilkan pas di bingkai) ---
+PORTFOLIO = [
+    ("layout/Layout emotes 3.png", "emotes-rosy-free-animated"),
+    ("layout/Layout emotes 1.png", "emotes-blue-hair-free-animated"),
+    ("layout/Layout emotes 2.png", "emotes-pirate-free-animated"),
+    ("layout/Package Emotes.png", "emotes-package-examples"),
+    ("anime-art/Retouch Anime.jpg", "anime-wink-selfie-wide"),
+    ("anime-art/mauvika fanart anime.jpg", "anime-mavuika-fan-art-wide"),
+    ("display/anime art 3.png", "anime-pink-wink-pfp"),
+    ("anime-art/Holycosmic.png", "anime-winged-oc-bust"),
+    ("display/chibi character 1.png", "chibi-little-demon"),
+    ("display/chibi character 4.png", "chibi-summer-water-gun"),
+    ("display/chibi character 3.png", "chibi-hutao-fan-art"),
+    ("display/chibi character 2.png", "chibi-nezuko-fan-art"),
+    ("display/character sheet 1.png", "sheet-goblin-adventurer"),
+    ("display/character sheet 2.png", "sheet-wolf-girl"),
+    ("fiverr-thumbs/img4.jpg", "sheet-wolf-girl-turnaround"),
+]
+POUT = os.path.join(OUT, "portfolio")
+os.makedirs(POUT, exist_ok=True)
+for src, name in PORTFOLIO:
+    im = flatten(clean(Image.open(os.path.join(B, src))))
+    big = fit(im, 1600)
+    w, h = big.size
+    # versi kecil 16:9 untuk kartu beranda (dipotong ke tengah)
+    t = big.copy()
+    tw, th = t.size
+    if tw / th > 16 / 9:
+        nw = int(th * 16 / 9); t = t.crop(((tw - nw) // 2, 0, (tw - nw) // 2 + nw, th))
+    else:
+        nh = int(tw * 9 / 16); top = int((th - nh) * 0.45); t = t.crop((0, top, tw, top + nh))
+    t = t.resize((720, 405), Image.LANCZOS)
+    print(name, big.size, save(big, os.path.join(POUT, name + ".webp"), 82), "KB", save(t, os.path.join(POUT, name + "-kartu.webp"), 80), "KB")
