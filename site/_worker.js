@@ -35,10 +35,25 @@ const PACKAGES = {
   'sheet-premium': ['Character Sheet Premium: 3 views + 3 headshots', 120],
 };
 
+const MAX_TOTAL_BYTES = 25 * 1024 * 1024;
+
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
   'Cache-Control': 'no-store',
+  'X-Frame-Options': 'DENY',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+};
+
+/* bandingkan kunci tanpa bocor lewat lama waktu */
+const sameKey = (a, b) => {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
 };
 
 const json = (data, status = 200) =>
@@ -75,7 +90,10 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 async function handleOrder(request, env) {
   const url = new URL(request.url);
   const origin = request.headers.get('Origin');
-  if (origin && origin !== url.origin) return json({ ok: false, error: 'Wrong origin.' }, 403);
+  if (origin !== url.origin) return json({ ok: false, error: 'Wrong origin.' }, 403);
+  const ctype = request.headers.get('Content-Type') || '';
+  if (!ctype.startsWith('multipart/form-data')) return json({ ok: false, error: 'Wrong form type.' }, 415);
+  if (!request.headers.get('Content-Length')) return json({ ok: false, error: 'Missing size.' }, 411);
   const len = Number(request.headers.get('Content-Length') || 0);
   if (len > MAX_BODY_BYTES) return json({ ok: false, error: 'Files are too large. Please keep each image under 5 MB.' }, 413);
   if (!env.ORDERS) return json({ ok: false, error: 'Order storage is not set up yet.' }, 503);
@@ -112,6 +130,7 @@ async function handleOrder(request, env) {
 
   const files = form.getAll('reference_files').filter((f) => f && typeof f === 'object' && f.size > 0);
   if (files.length > MAX_FILES) return json({ ok: false, error: `Please attach ${MAX_FILES} images or fewer.` }, 400);
+  if (files.reduce((t, f) => t + f.size, 0) > MAX_TOTAL_BYTES) return json({ ok: false, error: 'Files are too large. Please keep each image under 5 MB.' }, 413);
 
   const id = new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + randomId(4);
   const key = randomId(16);
@@ -179,15 +198,15 @@ async function handleRef(url, env, id, n) {
   if (!env.ORDERS) return new Response('Not found', { status: 404 });
   const k = url.searchParams.get('k') || '';
   const key = await env.ORDERS.get(`key:${id}`);
-  if (!key || k.length !== key.length || k !== key) return new Response('Not found', { status: 404, headers: SECURITY_HEADERS });
+  if (!key || !sameKey(k, key)) return new Response('Not found', { status: 404, headers: SECURITY_HEADERS });
   const { value, metadata } = await env.ORDERS.getWithMetadata(`file:${id}:${n}`, { type: 'arrayBuffer' });
   if (!value) return new Response('Not found', { status: 404, headers: SECURITY_HEADERS });
   return new Response(value, {
     headers: {
       'Content-Type': metadata?.type || 'application/octet-stream',
       'Content-Disposition': 'inline',
-      'Content-Security-Policy': "default-src 'none'; img-src 'self'",
       ...SECURITY_HEADERS,
+      'Content-Security-Policy': "default-src 'none'; img-src 'self'; frame-ancestors 'none'",
       'Cache-Control': 'private, max-age=3600',
     },
   });

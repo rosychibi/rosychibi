@@ -62,6 +62,9 @@ Kunci rahasia hanya diisi di dashboard Cloudflare, tidak pernah di chat atau di 
 - Cadangan: Workers & Pages → KV → `rosychibi-orders`, kunci `order:<tanggal>-<kode>` berisi detail lengkap.
 
 ## Keamanan
+- Penerima form (`site/_worker.js`) hanya menerima kiriman dari web ini sendiri, maksimal 5 order per jam per alamat, maksimal 5 gambar × 5 MB, dan jenis gambar dicek dari isi file. Link gambar referensi untuk Rosy memakai kunci acak per order. Data order dihapus otomatis setelah 180 hari.
+- Akun yang wajib memakai verifikasi dua langkah: Cloudflare, GitHub, Resend atau Discord, PayPal, dan Google.
+- Kalau nanti memberi API token ke Claude, beri izin sekecil mungkin (Pages Edit dan Workers KV Edit saja) dan simpan hanya di pengaturan environment, bukan di chat.
 - `site/_headers` memasang HTTPS paksa (HSTS), larangan web dibingkai situs lain, Content-Security-Policy (hanya skrip dari web ini sendiri, huruf dari Google Fonts dan web sendiri), dan pembatasan izin browser.
 - Tidak ada password, token, atau kunci API di repo ini. Kunci rahasia (kalau nanti ada) hanya disimpan di pengaturan Cloudflare.
 - Repo GitHub dibuat private. Nyalakan verifikasi dua langkah di GitHub dan Cloudflare.
