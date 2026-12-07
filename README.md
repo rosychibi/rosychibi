@@ -2,7 +2,7 @@
 
 Web portofolio dan jalur order untuk Rosy Chibi (emote Twitch/Discord, ilustrasi anime, chibi, character sheet, DnD art). Bahasa publik: Inggris.
 
-- Alamat sementara (setelah tayang): `https://rosychibi.<subdomain-akun>.workers.dev` (nama Worker di Cloudflare: `rosychibi`)
+- Alamat web: https://rosychibi.psychevector.workers.dev (nama Worker di Cloudflare: `rosychibi`)
 - Hosting: Cloudflare Workers (aset statis), paket gratis
 - Domain sendiri: belum ada
 - Email domain: belum ada

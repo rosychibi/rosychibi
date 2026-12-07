@@ -210,3 +210,4 @@ Halaman pesanan untuk klien (sisi pembeli, belum didesain): tempat klien membaca
 - Cek sambungan: GitHub tersambung (repo `rosychibi/rosychibi` sama dengan folder kerja). KV `rosychibi-orders` ada. Worker `rosychibi` di Cloudflare masih isi bawaan "Hello world", jadi web belum tayang.
 - Ditambah `wrangler.jsonc` (Worker `rosychibi`, aset dari `site/`, fungsi `site/_worker.js` untuk /api/*, binding KV `ORDERS`) dan `site/.assetsignore`. Diuji dengan `wrangler dev`: halaman, redirect, 404, header keamanan, dan form order dengan lampiran berjalan.
 - Langkah pemilik: sambungkan Worker ke GitHub (Settings → Builds), isi kunci notifikasi, kirim alamat workers.dev supaya canonical dan sitemap diganti.
+- Worker tersambung ke GitHub dan tayang di https://rosychibi.psychevector.workers.dev. Semua alamat rosychibi.pages.dev di halaman, sitemap, dan robots diganti ke alamat ini.

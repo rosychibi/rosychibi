@@ -15,7 +15,7 @@ Pemilik web ini Rosy, artist (brand Rosy Chibi, akun Fiverr rocket_bucket), buka
 - Teks TOS di web harus sama persis dengan `bahan/tos.md`.
 
 ## Teknologi dan susunan folder
-- HTML, CSS, dan JavaScript biasa di `site/`, tanpa alat build. Hosting Cloudflare Workers (aset statis + fungsi), nama Worker `rosychibi`, pengaturan di `wrangler.jsonc`, folder tayang `site`. Alamat sementara masih ditulis `https://rosychibi.pages.dev` di canonical/sitemap; ganti ke alamat workers.dev asli setelah tayang pertama.
+- HTML, CSS, dan JavaScript biasa di `site/`, tanpa alat build. Hosting Cloudflare Workers (aset statis + fungsi), nama Worker `rosychibi`, pengaturan di `wrangler.jsonc`, folder tayang `site`. Alamat tayang: `https://rosychibi.psychevector.workers.dev` (dipakai di canonical, og, sitemap, robots, JSON-LD). Kalau nanti pakai domain sendiri, ganti semuanya.
 - Halaman: `index.html`, `chibi-emote-portfolio.html`, `emote-commissions.html`, `commission-faq.html`, `commission-terms.html`, `about-rosy.html`, `order-emotes.html`, `404.html`. Link antarhalaman tanpa `.html`. Aset memakai alamat yang diawali `/`.
 - Bagian bersama (pita Christmas, header, Chat Me, footer): sumbernya `alat/bagian-bersama.html`. Setelah mengubahnya, jalankan `python3 -I alat/samakan-menu.py`. Jangan memuat menu lewat JavaScript.
 - Skrip: `site/mode.js` (pasang mode gelap sebelum halaman digambar) dan `site/rosy.js` (semua fitur). CSP di `site/_headers` melarang skrip dan gaya inline, jadi semua gaya di `rosy.css` dan tidak boleh ada atribut `style=`. Kalau menambah layanan luar (form, analitik), tambahkan domainnya di CSP.

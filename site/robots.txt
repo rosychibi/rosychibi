@@ -11,4 +11,4 @@ User-agent: Bytespider
 User-agent: meta-externalagent
 Disallow: /
 
-Sitemap: https://rosychibi.pages.dev/sitemap.xml
+Sitemap: https://rosychibi.psychevector.workers.dev/sitemap.xml
