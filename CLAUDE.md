@@ -23,6 +23,7 @@ Pemilik web ini Rosy, artist (brand Rosy Chibi, akun Fiverr rocket_bucket), buka
 - Mengganti isi slider: ubah daftar PORTFOLIO di `alat/olah-gambar.py`, jalankan skripnya, lalu ubah `<figure class="pfslide">` di `chibi-emote-portfolio.html` (alt, angka "1 / 4") dan `sitemap.xml`.
 - Status komisi Open/Closed: teks `<span class="open">` di `alat/bagian-bersama.html` (tambah class `closed` untuk Closed) dan label "Commissions open" di hero `index.html`.
 - Pita Christmas: blok `<div class="xmas">` di `alat/bagian-bersama.html`. Tanggal promo berakhir belum ada; hapus bloknya dari bagian bersama saat promo selesai.
+- Form order punya lampiran referensi (`#ref-files`, maks 5 gambar, 10 MB per file); file dikirim sebagai `reference_files`. Layanan penerima harus bisa menerima file.
 - Form order: isi `data-endpoint` di `order-emotes.html` dengan alamat Formspree, lalu uji kirim sekali.
 - Setiap selesai mengubah halaman: jalankan `python3 -I <folder skill bangun-website-code>/references/cek-seo.py site` sampai LOLOS.
 - Semua gerak (efek scroll, sparkle, salju, goyang) harus mati untuk pengaturan kurangi gerak, dan sparkle hanya untuk mouse.

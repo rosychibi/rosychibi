@@ -166,6 +166,7 @@ PERLU KEPUTUSAN PEMILIK sebelum tayang: jawaban FAQ "Can I use the art for my st
 - 2026-12-02 Kursor dan efek kilau memakai versi desain kasar baru (kursor pink berbintang). Kursor pita lama dan galeri lama dipindah ke `bahan/arsip-web/`.
 - 2026-12-02 Alamat lama dialihkan ke alamat baru lewat `site/_redirects` (misalnya /commission-prices ke /emote-commissions).
 - 2026-12-02 Semua aset portfolio diganti dengan folder Drive "portfolio final" dari pemilik: 16 gambar 16:9 berlayout untuk slider (4 per niche), kartu pertama tiap niche untuk 4 kartu beranda, dan gambar "Pink-haired chibi girl with a big happy smile" untuk hero (dibingkai lengkung seperti desain kasar). Kartu harga memakai gambar dari folder yang sama (16:9). Avatar Profile dan Chat Me memakai wajah chibi hero. Gambar portfolio lama dipindah ke `bahan/arsip-web/portfolio-lama/`.
+- 2026-12-07 Form order punya alat lampiran referensi (permintaan pemilik): klik atau seret gambar, maks 5 file JPG/PNG/WebP/GIF, 10 MB per file, thumbnail dengan tombol hapus, dan kolom link tetap ada sebagai pilihan. File dikirim bersama form (multipart). Layanan penerima yang bisa menyimpan file belum dipilih: Formspree gratis tidak menerima file.
 - 2026-12-02 Di HP, Chat Me jadi tombol bulat kecil tanpa tulisan dan pita pengumuman lebih pendek, supaya tidak menutupi isi halaman.
 
 ## 11. Catatan perubahan
@@ -196,3 +197,4 @@ Tampilan: tools bar kiri berwarna plum (di HP jadi satu baris di atas yang bisa 
 
 Halaman pesanan untuk klien (sisi pembeli, belum didesain): tempat klien membaca update, membalas chat, menyetujui draf, dan mengunduh hasil. Didesain saat Fase 2 dimulai.
 - 2026-12-02 Aset diganti ke folder Drive "portfolio final" (16 slot portfolio + hero). cek-seo.py LOLOS, dicek di 390/768/1440 px tanpa error.
+- 2026-12-07 Alat lampiran referensi ditambahkan di form order (`order-emotes.html`, `rosy.js`, `rosy.css`). CSP mengizinkan `blob:` untuk thumbnail. Diuji: tambah, tolak file bukan gambar, hapus, dan kirim dengan file.

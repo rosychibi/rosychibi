@@ -126,6 +126,44 @@
   addEventListener('hashchange', openPk);
   openPk();
 
+  /* lampiran referensi: maks 5 gambar, 10 MB per file, bisa dihapus satu per satu */
+  const refInput = $('#ref-files');
+  let refFiles = [];
+  if (refInput) {
+    const MAX = 5, MAXB = 10 * 1024 * 1024, OK = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    const list = $('#ref-list'), msg = $('#ref-msg'), drop = refInput.closest('.drop');
+    const draw = () => {
+      list.querySelectorAll('img').forEach(i => URL.revokeObjectURL(i.src));
+      list.textContent = '';
+      refFiles.forEach((f, i) => {
+        const li = document.createElement('li');
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(f); img.alt = 'Reference ' + (i + 1); img.width = 96; img.height = 96;
+        const nm = document.createElement('span'); nm.textContent = f.name;
+        const x = document.createElement('button');
+        x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + f.name);
+        x.addEventListener('click', () => { refFiles.splice(i, 1); msg.textContent = ''; draw(); });
+        li.append(img, nm, x); list.appendChild(li);
+      });
+    };
+    const add = files => {
+      const skipped = [];
+      [...files].forEach(f => {
+        if (!OK.includes(f.type)) skipped.push(f.name + ' is not a JPG, PNG, WebP or GIF');
+        else if (f.size > MAXB) skipped.push(f.name + ' is larger than 10 MB');
+        else if (refFiles.length >= MAX) skipped.push(f.name + ' (max ' + MAX + ' images)');
+        else if (!refFiles.some(g => g.name === f.name && g.size === f.size)) refFiles.push(f);
+      });
+      msg.textContent = skipped.length ? 'Not added: ' + skipped.join('; ') + '.' : '';
+      refInput.value = '';
+      draw();
+    };
+    refInput.addEventListener('change', () => add(refInput.files));
+    ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+    drop.addEventListener('drop', e => { e.preventDefault(); add(e.dataTransfer.files); });
+  }
+
   /* form order */
   const form = $('#order-form');
   if (form) {
@@ -156,6 +194,8 @@
         const data = new FormData(form);
         data.set('package', opt().textContent.trim());
         data.set('starting_total', '$' + opt().dataset.price);
+        data.delete('reference_files');
+        refFiles.forEach(f => data.append('reference_files', f, f.name));
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(res.status);
         $('#pay-amount').textContent = '$' + opt().dataset.price;

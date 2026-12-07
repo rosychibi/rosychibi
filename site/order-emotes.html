@@ -74,7 +74,7 @@
   </section>
   <section class="blk order" aria-labelledby="form-title">
     <div>
-      <form class="card oform" id="order-form" method="post" data-endpoint="" novalidate>
+      <form class="card oform" id="order-form" method="post" enctype="multipart/form-data" data-endpoint="" novalidate>
         <h2 id="form-title"><svg class="star" aria-hidden="true"><use href="#s"/></svg>Order form</h2>
         <label>Service and package<select id="paket" name="package_code" required><optgroup label="Emotes for Twitch &amp; Discord"><option value="emotes-basic" data-price="5">Emotes Basic: 1 static emote ($5)</option><option value="emotes-standard" data-price="35" selected>Emotes Standard: 5 static + 1 animated emote ($35)</option><option value="emotes-premium" data-price="80">Emotes Premium: 10 static + 2 animated emotes + a free panel ($80)</option></optgroup><optgroup label="Animated emotes"><option value="animated-basic" data-price="20">Animated emotes Basic: 1 animated emote ($20)</option><option value="animated-standard" data-price="100">Animated emotes Standard: 5 animated emotes ($100)</option><option value="animated-premium" data-price="200">Animated emotes Premium: 10 animated emotes + 1 free ($200)</option></optgroup><optgroup label="Chibi Art"><option value="chibi-basic" data-price="10">Chibi Art Basic: Half body, PNG ($10)</option><option value="chibi-standard" data-price="25">Chibi Art Standard: Full body, PNG + PSD ($25)</option><option value="chibi-premium" data-price="70">Chibi Art Premium: Couple + 1 free full body, PSD ($70)</option></optgroup><optgroup label="Anime Illustration &amp; PFP"><option value="anime-basic" data-price="15">Anime Basic: Bust up ($15)</option><option value="anime-standard" data-price="30">Anime Standard: Half body ($30)</option><option value="anime-premium" data-price="55">Anime Premium: Full body + free simple background ($55)</option></optgroup><optgroup label="Character Sheet"><option value="sheet-basic" data-price="40">Character Sheet Basic: 1 view ($40)</option><option value="sheet-standard" data-price="90">Character Sheet Standard: 2 views + 2 headshots ($90)</option><option value="sheet-premium" data-price="120">Character Sheet Premium: 3 views + 3 headshots ($120)</option></optgroup></select></label>
         <div class="two">
@@ -83,7 +83,17 @@
         </div>
         <label>Describe your character <small>looks, colors, outfit, personality</small><textarea name="character" required maxlength="3000" rows="4"></textarea></label>
         <label>Expressions or poses <small>for emotes: list each one</small><textarea name="expressions" maxlength="2000" rows="3"></textarea></label>
-        <label>Reference images <small>a link to Google Drive, Imgur or a post with your character</small><input name="reference" type="url" inputmode="url" maxlength="500" placeholder="https://"></label>
+        <fieldset class="attach">
+          <legend>Reference images <small>attach up to 5 images (JPG, PNG, WebP or GIF, max 10 MB each)</small></legend>
+          <label class="drop" for="ref-files">
+            <input id="ref-files" name="reference_files" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5 8.4 14.6a2 2 0 0 0 2.8 2.8l8-8a4 4 0 0 0-5.6-5.6l-8.3 8.3a6 6 0 0 0 8.5 8.5l6.2-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b>Attach files</b> or drag your images here</span>
+          </label>
+          <ul class="thumbs" id="ref-list" aria-live="polite"></ul>
+          <p class="attach-msg" id="ref-msg" aria-live="polite"></p>
+          <label>Or paste a link <small>Google Drive, Imgur or a post with your character</small><input name="reference" type="url" inputmode="url" maxlength="500" placeholder="https://"></label>
+        </fieldset>
         <label>Deadline <small>optional, leave empty if you're flexible</small><input name="deadline" type="date"></label>
         <div class="trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <label class="agree"><input type="checkbox" name="agree_tos" required> <span>I have read and agree to the <a href="/commission-terms">Terms of Service</a>.</span></label>
