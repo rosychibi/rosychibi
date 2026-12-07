@@ -205,3 +205,8 @@ Halaman pesanan untuk klien (sisi pembeli, belum didesain): tempat klien membaca
 - 2026-12-07 Penerima form Cloudflare (`site/_worker.js`, `site/_routes.json`) dibuat dan diuji dengan wrangler lokal: order + 2 gambar tersimpan, link gambar berkunci, file palsu/asal lain/paket palsu ditolak, batas 5 order per jam jalan. CSP tidak lagi mengizinkan formspree.io. KV `rosychibi-orders` dibuat lewat MCP.
 - 2026-12-07 Pengetatan keamanan penerima form, header, robots.txt, dan kalimat privasi. Diuji ulang dengan wrangler lokal; paket `rosy-chibi-site.zip` dibuat ulang.
 - 2026-12-07 Push pertama ke https://github.com/rosychibi/rosychibi berhasil (commit 7d6cfc3 sama di laptop dan GitHub).
+
+### 7 Des 2026: pindah tayang ke Cloudflare Workers
+- Cek sambungan: GitHub tersambung (repo `rosychibi/rosychibi` sama dengan folder kerja). KV `rosychibi-orders` ada. Worker `rosychibi` di Cloudflare masih isi bawaan "Hello world", jadi web belum tayang.
+- Ditambah `wrangler.jsonc` (Worker `rosychibi`, aset dari `site/`, fungsi `site/_worker.js` untuk /api/*, binding KV `ORDERS`) dan `site/.assetsignore`. Diuji dengan `wrangler dev`: halaman, redirect, 404, header keamanan, dan form order dengan lampiran berjalan.
+- Langkah pemilik: sambungkan Worker ke GitHub (Settings → Builds), isi kunci notifikasi, kirim alamat workers.dev supaya canonical dan sitemap diganti.

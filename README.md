@@ -2,8 +2,8 @@
 
 Web portofolio dan jalur order untuk Rosy Chibi (emote Twitch/Discord, ilustrasi anime, chibi, character sheet, DnD art). Bahasa publik: Inggris.
 
-- Alamat sementara (setelah tayang): https://rosychibi.pages.dev (nama proyek di Cloudflare: `rosychibi`)
-- Hosting: Cloudflare Pages, paket gratis
+- Alamat sementara (setelah tayang): `https://rosychibi.<subdomain-akun>.workers.dev` (nama Worker di Cloudflare: `rosychibi`)
+- Hosting: Cloudflare Workers (aset statis), paket gratis
 - Domain sendiri: belum ada
 - Email domain: belum ada
 - Repo GitHub: https://github.com/rosychibi/rosychibi (private disarankan; cek di Settings → General → Danger Zone → Change visibility)
@@ -29,10 +29,7 @@ Minta Claude Code: "jalankan pratinjau". Claude menjalankan:
 lalu buka http://localhost:8000. File `site/index.html` juga bisa dibuka dengan klik dua kali, tapi pindah halaman lewat menu baru berfungsi lewat pratinjau atau setelah tayang.
 
 ## Cara menerbitkan ulang
-Setelah Cloudflare Pages tersambung ke repo GitHub, setiap perubahan yang di-push ke GitHub otomatis tayang dalam 1 sampai 2 menit. Pengaturan proyek di Cloudflare:
-- Framework preset: None
-- Build command: (kosong)
-- Build output directory: `site`
+Setelah Worker `rosychibi` tersambung ke repo GitHub, setiap perubahan yang di-push ke GitHub otomatis tayang dalam 1 sampai 2 menit. Pengaturan ada di `wrangler.jsonc`.
 
 ## Cara merawat lewat Claude Code (contoh prompt)
 - Status komisi: "ganti status jadi Closed". Claude mengubah label Open di header dan "Commissions open" di beranda.
@@ -46,10 +43,11 @@ Setelah Cloudflare Pages tersambung ke repo GitHub, setiap perubahan yang di-pus
 Form di `/order-emotes` (paket, nama, kontak, karakter, ekspresi, lampiran sampai 5 gambar, link, deadline, centang TOS) dikirim ke fungsi Cloudflare `site/_worker.js`. Order dan gambar disimpan 180 hari di Workers KV `rosychibi-orders`, lalu Rosy dikabari lewat email atau Discord. Pembeli tidak pernah membayar lewat form; link PayPal muncul setelah kirim dengan catatan menunggu konfirmasi.
 
 ## Cara tayang otomatis dari GitHub (disarankan)
-1. dash.cloudflare.com → Workers & Pages → Create → Pages → **Connect to Git** → pilih repo `rosychibi/rosychibi`.
-2. Nama proyek `rosychibi`. Framework preset: None. Build command: kosong. Build output directory: `site`.
-3. Save and Deploy. Setelah itu setiap push ke GitHub tayang otomatis dalam 1 sampai 2 menit.
-4. Pasang binding KV `ORDERS` dan kunci notifikasi seperti langkah 3 dan 4 di bawah, lalu Deployments → Retry deployment.
+1. dash.cloudflare.com → Workers & Pages → klik Worker `rosychibi` → Settings → Builds → **Connect** → pilih GitHub, repo `rosychibi/rosychibi`, branch `main`.
+2. Build command: kosong. Deploy command: `npx wrangler deploy`. Path (root directory): `/`. Save.
+3. Klik Deployments untuk melihat prosesnya. Setelah hijau, alamat web muncul di kartu Worker (`rosychibi.<subdomain>.workers.dev`).
+4. Settings → Variables and Secrets: isi kunci notifikasi seperti langkah 4 di bawah (binding KV `ORDERS` sudah otomatis dari `wrangler.jsonc`).
+5. Setiap push ke GitHub tayang otomatis.
 
 ## Cara tayang cadangan (tanpa GitHub, unggah zip)
 1. Minta Claude: "buat paket unggah". Hasilnya `rosy-chibi-site.zip`.

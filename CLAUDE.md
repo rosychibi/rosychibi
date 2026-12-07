@@ -15,7 +15,7 @@ Pemilik web ini Rosy, artist (brand Rosy Chibi, akun Fiverr rocket_bucket), buka
 - Teks TOS di web harus sama persis dengan `bahan/tos.md`.
 
 ## Teknologi dan susunan folder
-- HTML, CSS, dan JavaScript biasa di `site/`, tanpa alat build. Hosting Cloudflare Pages, folder tayang `site`, alamat sementara `https://rosychibi.pages.dev`.
+- HTML, CSS, dan JavaScript biasa di `site/`, tanpa alat build. Hosting Cloudflare Workers (aset statis + fungsi), nama Worker `rosychibi`, pengaturan di `wrangler.jsonc`, folder tayang `site`. Alamat sementara masih ditulis `https://rosychibi.pages.dev` di canonical/sitemap; ganti ke alamat workers.dev asli setelah tayang pertama.
 - Halaman: `index.html`, `chibi-emote-portfolio.html`, `emote-commissions.html`, `commission-faq.html`, `commission-terms.html`, `about-rosy.html`, `order-emotes.html`, `404.html`. Link antarhalaman tanpa `.html`. Aset memakai alamat yang diawali `/`.
 - Bagian bersama (pita Christmas, header, Chat Me, footer): sumbernya `alat/bagian-bersama.html`. Setelah mengubahnya, jalankan `python3 -I alat/samakan-menu.py`. Jangan memuat menu lewat JavaScript.
 - Skrip: `site/mode.js` (pasang mode gelap sebelum halaman digambar) dan `site/rosy.js` (semua fitur). CSP di `site/_headers` melarang skrip dan gaya inline, jadi semua gaya di `rosy.css` dan tidak boleh ada atribut `style=`. Kalau menambah layanan luar (form, analitik), tambahkan domainnya di CSP.
@@ -24,10 +24,10 @@ Pemilik web ini Rosy, artist (brand Rosy Chibi, akun Fiverr rocket_bucket), buka
 - Status komisi Open/Closed: teks `<span class="open">` di `alat/bagian-bersama.html` (tambah class `closed` untuk Closed) dan label "Commissions open" di hero `index.html`.
 - Pita Christmas: blok `<div class="xmas">` di `alat/bagian-bersama.html`. Tanggal promo berakhir belum ada; hapus bloknya dari bagian bersama saat promo selesai.
 - Form order punya lampiran referensi (`#ref-files`, maks 5 gambar, 5 MB per file, total 25 MB); file dikirim sebagai `reference_files`. Layanan penerima harus bisa menerima file.
-- Form order dikirim ke `/api/order`, ditangani `site/_worker.js` (Pages mode lanjutan; `site/_routes.json` membatasi ke /api/*). Butuh binding KV `ORDERS` -> namespace `rosychibi-orders`, variabel `ORDER_EMAIL`, dan rahasia `RESEND_API_KEY` dan/atau `DISCORD_WEBHOOK_URL` di pengaturan proyek Pages (diisi pemilik, jangan pernah ditulis di file). Daftar paket dan harga di `_worker.js` (PACKAGES) harus sama dengan `order-emotes.html`.
-- Uji lokal: `wrangler pages dev site --kv ORDERS` (wrangler di scratchpad, bukan dependensi proyek).
+- Form order dikirim ke `/api/order`, ditangani `site/_worker.js` (`main` di `wrangler.jsonc`, `run_worker_first` hanya /api/*; `_routes.json` cadangan bila suatu saat pakai Pages). Binding KV `ORDERS` -> `rosychibi-orders` sudah tertulis di `wrangler.jsonc`. Variabel `ORDER_EMAIL` dan rahasia `RESEND_API_KEY` dan/atau `DISCORD_WEBHOOK_URL` diisi di Worker → Settings → Variables and Secrets (diisi pemilik, jangan pernah ditulis di file). Daftar paket dan harga di `_worker.js` (PACKAGES) harus sama dengan `order-emotes.html`.
+- Uji lokal: `wrangler dev` dari folder proyek (port bebas) (wrangler di scratchpad, bukan dependensi proyek).
 - Repo GitHub: `rosychibi/rosychibi` (remote `origin`, branch `main`). Push hanya setelah pemilik setuju di tahap itu. Folder `bahan/` tidak masuk git, file aslinya di Drive.
-- Tayang yang disarankan: Cloudflare Pages Connect to Git dari `rosychibi/rosychibi` (output `site`), jadi setiap push tayang otomatis. Cadangan tanpa GitHub: buat `rosy-chibi-site.zip` dari isi `site/` untuk diunggah pemilik di dashboard.
+- Tayang: Worker `rosychibi` → Settings → Builds → Connect ke `rosychibi/rosychibi` branch `main`, deploy command `npx wrangler deploy`, jadi setiap push tayang otomatis. `site/.assetsignore` menyembunyikan `_worker.js` dan `_routes.json` dari publik. Cadangan tanpa GitHub: buat `rosy-chibi-site.zip` dari isi `site/` untuk diunggah pemilik di dashboard.
 - Folder kerja Claude: `/home/user/rosy-chibi` (punya `bahan/`). Salinan `/home/user/rosychibi` hanya clone sesi; tarik (pull) setelah push.
 - Setiap selesai mengubah halaman: jalankan `python3 -I <folder skill bangun-website-code>/references/cek-seo.py site` sampai LOLOS.
 - Semua gerak (efek scroll, sparkle, salju, goyang) harus mati untuk pengaturan kurangi gerak, dan sparkle hanya untuk mouse.

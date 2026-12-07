@@ -1,0 +1,21 @@
+{
+  // Pengaturan Cloudflare Workers untuk web Rosy Chibi.
+  // Nama harus sama dengan nama Worker di dashboard: rosychibi.
+  "name": "rosychibi",
+  "compatibility_date": "2026-11-01",
+  "main": "site/_worker.js",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Penyimpanan order dan gambar referensi (bukan rahasia; isinya hanya bisa diakses dari akun Cloudflare pemilik).
+  "kv_namespaces": [
+    { "binding": "ORDERS", "id": "f98ef5f98f1b48309fa1570e4c396b1c" }
+  ],
+  // Variabel dan rahasia (ORDER_EMAIL, RESEND_API_KEY, DISCORD_WEBHOOK_URL) diisi di dashboard dan tidak ditimpa saat deploy.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
