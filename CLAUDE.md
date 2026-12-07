@@ -24,7 +24,9 @@ Pemilik web ini Rosy, artist (brand Rosy Chibi, akun Fiverr rocket_bucket), buka
 - Status komisi Open/Closed: teks `<span class="open">` di `alat/bagian-bersama.html` (tambah class `closed` untuk Closed) dan label "Commissions open" di hero `index.html`.
 - Pita Christmas: blok `<div class="xmas">` di `alat/bagian-bersama.html`. Tanggal promo berakhir belum ada; hapus bloknya dari bagian bersama saat promo selesai.
 - Form order punya lampiran referensi (`#ref-files`, maks 5 gambar, 10 MB per file); file dikirim sebagai `reference_files`. Layanan penerima harus bisa menerima file.
-- Form order: isi `data-endpoint` di `order-emotes.html` dengan alamat Formspree, lalu uji kirim sekali.
+- Form order dikirim ke `/api/order`, ditangani `site/_worker.js` (Pages mode lanjutan; `site/_routes.json` membatasi ke /api/*). Butuh binding KV `ORDERS` -> namespace `rosychibi-orders`, variabel `ORDER_EMAIL`, dan rahasia `RESEND_API_KEY` dan/atau `DISCORD_WEBHOOK_URL` di pengaturan proyek Pages (diisi pemilik, jangan pernah ditulis di file). Daftar paket dan harga di `_worker.js` (PACKAGES) harus sama dengan `order-emotes.html`.
+- Uji lokal: `wrangler pages dev site --kv ORDERS` (wrangler di scratchpad, bukan dependensi proyek).
+- Tayang: pemilik belum memberi API token, jadi buat `rosy-chibi-site.zip` dari isi `site/` dan pemilik mengunggahnya di dashboard (Direct Upload). Setiap perubahan butuh unggah ulang.
 - Setiap selesai mengubah halaman: jalankan `python3 -I <folder skill bangun-website-code>/references/cek-seo.py site` sampai LOLOS.
 - Semua gerak (efek scroll, sparkle, salju, goyang) harus mati untuk pengaturan kurangi gerak, dan sparkle hanya untuk mouse.
 

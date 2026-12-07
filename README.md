@@ -7,7 +7,7 @@ Web portofolio dan jalur order untuk Rosy Chibi (emote Twitch/Discord, ilustrasi
 - Domain sendiri: belum ada
 - Email domain: belum ada
 - Repo GitHub: belum dibuat (menunggu GitHub disambungkan)
-- Layanan form order: Formspree gratis, belum tersambung (lihat "Form order" di bawah)
+- Layanan form order: fungsi Cloudflare sendiri + Workers KV `rosychibi-orders`
 
 Sesi Claude Code berikutnya dibuka langsung di folder ini (`rosy-chibi`). Web punya dua fase: Fase 1 web pembeli (sekarang) dan Fase 2 dashboard penjual (nanti, lihat BLUEPRINT bagian 12).
 
@@ -43,8 +43,23 @@ Setelah Cloudflare Pages tersambung ke repo GitHub, setiap perubahan yang di-pus
 - Setelah mengubah apa pun, Claude menjalankan `cek-seo.py` sampai LOLOS.
 
 ## Form order
-Form di `/order-emotes` sudah jadi (nama, kontak, paket, deskripsi karakter, ekspresi, link referensi, deadline, centang TOS), tapi belum tersambung ke layanan penerima. Selama `data-endpoint` di form masih kosong, pembeli yang menekan "Send order request" melihat pesan untuk mencoba lagi atau order di Fiverr, jadi tidak ada order yang hilang diam-diam.
-Untuk menyambungkan: buat formulir di layanan form yang dipilih, lalu minta Claude memasang alamatnya di `data-endpoint` dan di `connect-src` serta `form-action` pada `site/_headers`.
+Form di `/order-emotes` (paket, nama, kontak, karakter, ekspresi, lampiran sampai 5 gambar, link, deadline, centang TOS) dikirim ke fungsi Cloudflare `site/_worker.js`. Order dan gambar disimpan 180 hari di Workers KV `rosychibi-orders`, lalu Rosy dikabari lewat email atau Discord. Pembeli tidak pernah membayar lewat form; link PayPal muncul setelah kirim dengan catatan menunggu konfirmasi.
+
+## Cara tayang (tanpa token, lewat dashboard)
+1. Minta Claude: "buat paket unggah". Hasilnya `rosy-chibi-site.zip`.
+2. dash.cloudflare.com → Workers & Pages → Create → Pages → Upload assets (Direct Upload). Nama proyek `rosychibi`. Unggah zip → Deploy.
+3. Proyek `rosychibi` → Settings → Bindings → Add → KV namespace: Variable name `ORDERS`, KV namespace `rosychibi-orders`.
+4. Settings → Variables and Secrets, pilih salah satu atau keduanya:
+   - Email: buat akun gratis di resend.com dengan email Rosy, buat API key, lalu tambah Secret `RESEND_API_KEY` dan Text `ORDER_EMAIL` (email Rosy yang sama).
+   - Discord: di server Discord pribadi, Edit Channel → Integrations → Webhooks → New Webhook → Copy Webhook URL, lalu tambah Secret `DISCORD_WEBHOOK_URL`.
+5. Deployments → Create deployment → unggah zip yang sama sekali lagi, supaya binding dan kunci aktif.
+6. Coba kirim satu order percobaan dari web.
+
+Kunci rahasia hanya diisi di dashboard Cloudflare, tidak pernah di chat atau di file proyek.
+
+## Membaca order
+- Notifikasi email atau Discord berisi detail order dan link gambar referensi (link berkunci, hanya bisa dibuka lewat link itu).
+- Cadangan: Workers & Pages → KV → `rosychibi-orders`, kunci `order:<tanggal>-<kode>` berisi detail lengkap.
 
 ## Keamanan
 - `site/_headers` memasang HTTPS paksa (HSTS), larangan web dibingkai situs lain, Content-Security-Policy (hanya skrip dari web ini sendiri, huruf dari Google Fonts dan web sendiri), dan pembatasan izin browser.

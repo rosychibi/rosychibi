@@ -130,7 +130,7 @@
   const refInput = $('#ref-files');
   let refFiles = [];
   if (refInput) {
-    const MAX = 5, MAXB = 10 * 1024 * 1024, OK = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    const MAX = 5, MAXB = 5 * 1024 * 1024, OK = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
     const list = $('#ref-list'), msg = $('#ref-msg'), drop = refInput.closest('.drop');
     const draw = () => {
       list.querySelectorAll('img').forEach(i => URL.revokeObjectURL(i.src));
@@ -150,7 +150,7 @@
       const skipped = [];
       [...files].forEach(f => {
         if (!OK.includes(f.type)) skipped.push(f.name + ' is not a JPG, PNG, WebP or GIF');
-        else if (f.size > MAXB) skipped.push(f.name + ' is larger than 10 MB');
+        else if (f.size > MAXB) skipped.push(f.name + ' is larger than 5 MB');
         else if (refFiles.length >= MAX) skipped.push(f.name + ' (max ' + MAX + ' images)');
         else if (!refFiles.some(g => g.name === f.name && g.size === f.size)) refFiles.push(f);
       });
@@ -168,7 +168,7 @@
   const form = $('#order-form');
   if (form) {
     const pkg = $('#paket'), total = $('#total');
-    const sent = $('#sent'), oops = $('#oops');
+    const sent = $('#sent'), oops = $('#oops'), oopsMsg = $('#oops-msg');
     const opt = () => pkg.options[pkg.selectedIndex];
     const upd = () => { total.textContent = '$' + opt().dataset.price; };
     const fromHash = () => {
@@ -197,11 +197,13 @@
         data.delete('reference_files');
         refFiles.forEach(f => data.append('reference_files', f, f.name));
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(res.status);
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || '');
         $('#pay-amount').textContent = '$' + opt().dataset.price;
         $('#pay-link').href = 'https://paypal.me/RiskaFaradilaSari/' + opt().dataset.price + 'USD';
         form.hidden = true; sent.hidden = false; sent.focus();
       } catch (err) {
+        if (err.message && oopsMsg) oopsMsg.textContent = err.message + ' ';
         oops.hidden = false; oops.focus();
       } finally {
         btn.disabled = false; btn.textContent = 'Send order request';

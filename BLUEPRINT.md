@@ -126,11 +126,11 @@ PERLU KEPUTUSAN PEMILIK sebelum tayang: jawaban FAQ "Can I use the art for my st
 - Tingkat Fase 2 (dashboard penjual): 4 (login, database, penyimpanan file). Lihat bagian 12.
 - Yang mengganti isi: lewat Claude Code (belum dikonfirmasi pemilik).
 - Hosting: Cloudflare Pages paket gratis (dipilih pemilik 26 Nov 2026), alamat sementara `rosychibi.pages.dev`, folder tayang `site`, tanpa build command. Pilihan untuk Fase 2 dibahas ulang sebelum Fase 2 dimulai.
-- Akses Claude Code ke hosting: belum. Lingkungan cloud Claude memblokir api.cloudflare.com, jadi sambungan repo ke Cloudflare dikerjakan pemilik di dashboard (dipandu).
+- Akses Claude Code ke hosting: baca dan buat penyimpanan lewat sambungan MCP Cloudflare. Pemilik tidak memberikan API token (7 Des 2026), jadi unggah web dikerjakan pemilik lewat Direct Upload (seret-lepas zip) di dashboard. Proyek Direct Upload tidak bisa dipindah ke sambungan GitHub nanti; kalau butuh GitHub, buat proyek Pages baru.
 - Email domain: belum ditentukan.
 - Video: GIF dan animasi diubah ke WebP animasi atau video pendek supaya ringan; file asli tetap di Drive.
 - Domain: belum ada. Sementara memakai alamat gratis rosychibi.pages.dev.
-- Form dan fitur data: Formspree gratis (dipilih pemilik 26 Nov 2026), menunggu kode form. Formspree paket gratis tidak menerima unggahan file, jadi gambar referensi dikirim sebagai link. Kalau unggahan file wajib, Tally jadi pilihan (blueprint bagian 5).
+- Form dan fitur data: penerima form sendiri di Cloudflare (dipilih pemilik 7 Des 2026), file `site/_worker.js`. Order dan gambar referensi disimpan di Workers KV `rosychibi-orders` (sudah dibuat di akun pemilik, id f98ef5f98f1b48309fa1570e4c396b1c) selama 180 hari. Notifikasi ke Rosy lewat email (Resend) dan/atau Discord webhook, kuncinya diisi pemilik di pengaturan Cloudflare. Formspree tidak dipakai lagi.
 - Crawler AI: memakai usulan (izinkan pencarian AI, tolak pelatihan, sejalan dengan TOS 1.7) di `site/robots.txt`, menunggu konfirmasi pemilik. Googlebot tidak diblokir.
 
 ## 9. Rencana tahap
@@ -139,10 +139,10 @@ PERLU KEPUTUSAN PEMILIK sebelum tayang: jawaban FAQ "Can I use the art for my st
 | 1 | Menyiapkan proyek dan semua halaman | Selesai 2026-12-02 (dibangun ulang dari blueprint ini) |
 | 2 | Kerangka dan tampilan halaman lain | Selesai 2026-12-02, menunggu dicek pemilik |
 | 3 | Isi halaman | Sebagian: 16 slot portfolio dan hero terisi; GIF belum, Profile masih draf |
-| 4 | Fitur | Sebagian: slider, menu turunan, mode gelap, Chat Me, pita, contoh emote di chat, efek. Form belum tersambung (menunggu kode Formspree) |
+| 4 | Fitur | Selesai di sisi kode: slider, menu turunan, mode gelap, Chat Me, pita, contoh emote di chat, efek, form order dengan lampiran gambar dan penerima Cloudflare (diuji lokal). Menunggu tayang dan kunci notifikasi |
 | 5 | Rapi di HP | Dicek otomatis di 390, 768, 1440 px: tidak ada geser ke samping. Menunggu dicek di HP pemilik |
 | 6 | SEO dasar dan kecepatan | cek-seo.py LOLOS. Lighthouse belum dijalankan |
-| 7 | Tayang | Berjalan: menunggu repo GitHub dan proyek Cloudflare Pages |
+| 7 | Tayang | Berjalan: paket `rosy-chibi-site.zip` siap diunggah pemilik ke Cloudflare Pages (Direct Upload), lalu pasang binding KV dan kunci notifikasi |
 | 8 | Domain | Belum |
 | 9 | Daftar ke Google dan cek indeks | Belum |
 | 10 | Panduan merawat | Belum |
@@ -166,6 +166,8 @@ PERLU KEPUTUSAN PEMILIK sebelum tayang: jawaban FAQ "Can I use the art for my st
 - 2026-12-02 Kursor dan efek kilau memakai versi desain kasar baru (kursor pink berbintang). Kursor pita lama dan galeri lama dipindah ke `bahan/arsip-web/`.
 - 2026-12-02 Alamat lama dialihkan ke alamat baru lewat `site/_redirects` (misalnya /commission-prices ke /emote-commissions).
 - 2026-12-02 Semua aset portfolio diganti dengan folder Drive "portfolio final" dari pemilik: 16 gambar 16:9 berlayout untuk slider (4 per niche), kartu pertama tiap niche untuk 4 kartu beranda, dan gambar "Pink-haired chibi girl with a big happy smile" untuk hero (dibingkai lengkung seperti desain kasar). Kartu harga memakai gambar dari folder yang sama (16:9). Avatar Profile dan Chat Me memakai wajah chibi hero. Gambar portfolio lama dipindah ke `bahan/arsip-web/portfolio-lama/`.
+- 2026-12-07 Penerima form dibuat sendiri di Cloudflare (pilihan pemilik): `_worker.js` mode lanjutan Pages + `_routes.json` (fungsi hanya untuk /api/*). Disimpan di Workers KV, bukan R2, karena R2 di akun pemilik belum aktif dan biasanya meminta data pembayaran. Pengaman: cek asal web, jebakan spam, batas 5 order per jam per IP, jenis gambar dicek dari isi file, maks 5 gambar × 5 MB, link gambar hanya bisa dibuka dengan kunci acak per order. Batas lampiran diturunkan dari 10 MB ke 5 MB per gambar.
+- 2026-12-07 Gambar yang tidak dipakai halaman mana pun (117 file, termasuk lembar emote dengan gestur jari tengah) dipindah dari `site/karya/` ke `bahan/arsip-web/karya-tak-terpakai/` supaya tidak ikut tayang.
 - 2026-12-07 Form order punya alat lampiran referensi (permintaan pemilik): klik atau seret gambar, maks 5 file JPG/PNG/WebP/GIF, 10 MB per file, thumbnail dengan tombol hapus, dan kolom link tetap ada sebagai pilihan. File dikirim bersama form (multipart). Layanan penerima yang bisa menyimpan file belum dipilih: Formspree gratis tidak menerima file.
 - 2026-12-02 Di HP, Chat Me jadi tombol bulat kecil tanpa tulisan dan pita pengumuman lebih pendek, supaya tidak menutupi isi halaman.
 
@@ -198,3 +200,4 @@ Tampilan: tools bar kiri berwarna plum (di HP jadi satu baris di atas yang bisa 
 Halaman pesanan untuk klien (sisi pembeli, belum didesain): tempat klien membaca update, membalas chat, menyetujui draf, dan mengunduh hasil. Didesain saat Fase 2 dimulai.
 - 2026-12-02 Aset diganti ke folder Drive "portfolio final" (16 slot portfolio + hero). cek-seo.py LOLOS, dicek di 390/768/1440 px tanpa error.
 - 2026-12-07 Alat lampiran referensi ditambahkan di form order (`order-emotes.html`, `rosy.js`, `rosy.css`). CSP mengizinkan `blob:` untuk thumbnail. Diuji: tambah, tolak file bukan gambar, hapus, dan kirim dengan file.
+- 2026-12-07 Penerima form Cloudflare (`site/_worker.js`, `site/_routes.json`) dibuat dan diuji dengan wrangler lokal: order + 2 gambar tersimpan, link gambar berkunci, file palsu/asal lain/paket palsu ditolak, batas 5 order per jam jalan. CSP tidak lagi mengizinkan formspree.io. KV `rosychibi-orders` dibuat lewat MCP.
